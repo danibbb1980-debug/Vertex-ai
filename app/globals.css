@@ -1,6 +1,8 @@
 @import "tailwindcss";
 /* vip-shape/ é outro app (site de cliente), com o próprio build. */
 @source not "../vip-shape";
+/* arca/ também é um app de cliente separado (Vite). */
+@source not "../arca";
 
 /*
   Vertex Web Studios — design tokens.

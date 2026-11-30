@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.ssr/
+scripts/.mark.json
+scripts/.fonts/
+*.zip
+.vercel
+.devdist/

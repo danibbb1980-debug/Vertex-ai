@@ -8,6 +8,9 @@ Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · pronto para Vercel.
 > A pasta `vip-shape/` é outro app: o site da VIP Shape Academia, cliente da
 > Vertex, com build próprio. Ver `vip-shape/README.md`. Ela fica fora do
 > `tsconfig.json` e das fontes do Tailwind deste site.
+>
+> A pasta `arca/` é o site da Arca Fisioterapia Especializada (Vite), também com
+> build próprio e excluída da mesma forma. Ver `arca/README.md`.
 
 ---
 
