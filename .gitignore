@@ -13,3 +13,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 dist/
+harmonica/site-harmonica.zip

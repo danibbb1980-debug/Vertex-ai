@@ -50,7 +50,7 @@ export default defineConfig({
         return html
           .replaceAll("%SITE_URL%", CONFIG.siteUrl)
           .replace("%JSON_LD%", jsonLd())
-          .replace("%ENDERECO%", enderecoLinha);
+          .replaceAll("%ENDERECO%", enderecoLinha);
       },
     },
   ],
