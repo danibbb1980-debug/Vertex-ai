@@ -7,7 +7,9 @@ Vite + React + TypeScript + Tailwind + motion. Estático, sem backend, sem cooki
 
 Confirmar com a Fernanda antes de tirar do modo rascunho:
 
-1. **Fotos autorizadas**, principalmente do espaço da clínica (e, se ela quiser, uma foto dela).
+1. **Fotos autorizadas**, principalmente do espaço da clínica. A foto da Fernanda em
+   `referencias/fotos/fernanda.jpg` foi recortada de um post do Instagram dela (selfie de máscara, espelhamento
+   corrigido): **confirmar a autorização** ou trocar por uma foto profissional no mesmo arquivo.
 2. **Logo original em alta resolução.** A marca do site foi recriada em vetor a partir de um recorte
    do WhatsApp (`referencias/logo-arca-referencia.png`). Com o arquivo original, conferir a fidelidade.
 3. **Qual Instagram exibir.** Hoje: `@arcafisioterapiaepilates`. O perfil pessoal não é linkado.
