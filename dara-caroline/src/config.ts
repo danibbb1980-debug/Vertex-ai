@@ -114,7 +114,7 @@ export const CONFIG = {
     titulo: "Fisioterapeuta",
     registro: "CREFITO-3/319765-F",
     /** Caminho de uma foto AUTORIZADA em /public (ex.: "/fotos/dara-caroline.webp"). Vazio = sem foto. */
-    foto: "",
+    foto: "/fotos/dara-caroline.webp",
     fotoAlt: "Dara Caroline, fisioterapeuta, de jaleco branco",
   },
 

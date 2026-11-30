@@ -6,7 +6,7 @@ Vite + React + TypeScript + Tailwind 4 + motion. Estático, sem backend, sem coo
 ## ⚠️ O que falta para publicar de forma definitiva
 
 1. **Nome completo como ela assina** e se usa "Dra." (hoje: "Dara Caroline", sem "Dra.").
-2. **Foto autorizada** da profissional (hoje: nenhuma foto no site).
+2. **Autorização da foto**: o site usa a foto do perfil da empresa no Google (`public/fotos/dara-caroline.webp`). Confirmar com a Dara que ela autoriza esse uso.
 3. **Logo original**, se existir (hoje: marca tipográfica com o arco de movimento, criada para o rascunho).
 4. **Confirmação do número de WhatsApp** (19) 99595-1815.
 5. **Mapa incorporado**, se ela quiser (hoje: só o botão "Como chegar" com o link do Google Maps).
