@@ -151,6 +151,22 @@ body {
 .campo[aria-invalid='true'] {
   border-color: #a3342a;
 }
+/* iOS Safari: o campo de data tem largura mínima própria e vaza do cartão */
+input[type='date'].campo {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+input[type='date'].campo::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+input[type='date'].campo::-webkit-calendar-picker-indicator {
+  opacity: 0.7;
+}
 select.campo {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230E4A5A' stroke-width='1.6'/%3E%3C/svg%3E");

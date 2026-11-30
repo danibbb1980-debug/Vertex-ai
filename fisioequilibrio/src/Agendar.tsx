@@ -176,7 +176,7 @@ export function Agendar() {
                   </div>
 
                   <div className="grid gap-6 sm:grid-cols-2">
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor={`${id}-data`} className="mb-2 block font-medium">
                         Data preferida <span className="text-cinza">(opcional)</span>
                       </label>
