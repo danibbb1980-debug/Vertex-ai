@@ -8,7 +8,7 @@ Site de página única da FisioEquilíbrio, em São João da Boa Vista - SP. Vit
 >
 > **2. Autorização das fotos.** As 7 fotos em `referencias/fotos/` foram recortadas de capturas do Instagram/Google enviadas para este rascunho. Confirmar com a clínica que podem ser usadas e **quem aparece nas fotos de exercício** (se for paciente, é preciso autorização por escrito ou retirar a foto, conforme as normas do COFFITO/CREFITO). Pedir os arquivos originais, em resolução maior.
 >
-> **3. Logo original em alta resolução.** A logo atual é um recorte de baixa resolução do perfil do Instagram (`referencias/logo-fisioequilibrio-referencia.png`).
+> **3. Logo original.** A logo foi **vetorizada** a partir do recorte do Instagram (`referencias/logo/logo-completa.svg` e `simbolo.svg`): o símbolo foi traçado em curvas e os textos recompostos em Lato. Fica nítida em qualquer tamanho, mas é uma reconstrução: se a clínica tiver o arquivo original (AI, SVG, PDF ou PNG grande), substitua os SVGs por ele.
 >
 > **4. Link oficial do Google Maps** da clínica (`mapsUrl` no config). Hoje o botão "Como chegar" usa a busca pelo endereço.
 >
@@ -34,6 +34,12 @@ Tudo fica em `src/config.ts`. Campo vazio (`''` ou lista vazia) não aparece na 
 - `npm run build` gera as versões WebP em `public/fotos/` e a foto entra **sozinha** na galeria "O espaço".
 - Foto individual de profissional: coloque o arquivo em `referencias/fotos/` e preencha `foto` em `CONFIG.profissionais`.
 - `fotoHero`, `fotoFachada` e `fotoEquipe` escolhem as fotos do topo, da seção "A clínica" e de "Quem atende".
+
+## Logo
+
+- `referencias/logo/logo-completa.svg` (selo redondo com textos) e `referencias/logo/simbolo.svg` (só figura e arcos) são as versões usadas no site.
+- O build copia os SVGs para `public/` e gera `favicon-32.png`, `apple-touch-icon.png` e `logo-512.png` a partir deles.
+- Para refazer a vetorização a partir do PNG: `pip install opencv-python-headless potracer fonttools brotli` e `python3 scripts/logo-vetor.py`.
 
 ## Rodar
 

@@ -2,7 +2,7 @@
 // Toda foto colocada em ./referencias/fotos entra no manifesto src/fotos.gen.json
 // e aparece no site automaticamente (galeria "O espaço").
 import sharp from 'sharp'
-import { readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs'
+import { readdirSync, mkdirSync, writeFileSync, existsSync, copyFileSync } from 'node:fs'
 import { join, parse } from 'node:path'
 
 const root = new URL('..', import.meta.url).pathname
@@ -29,14 +29,18 @@ if (existsSync(fotosDir)) {
 }
 writeFileSync(join(root, 'src', 'fotos.gen.json'), JSON.stringify(manifest, null, 2))
 
-// Logo: somente reduzida, sem recorte nem redesenho.
-const logo = join(ref, 'logo-fisioequilibrio-referencia.png')
-if (existsSync(logo)) {
+// Logo vetorizada (gerada por scripts/logo-vetor.py em referencias/logo/).
+// Os PNG (favicon, apple-touch) são rasterizados a partir do SVG, sempre nítidos.
+const logoDir = join(ref, 'logo')
+if (existsSync(join(logoDir, 'simbolo.svg'))) {
   const pub = join(root, 'public')
-  await sharp(logo).resize(96).png().toFile(join(pub, 'logo-96.png'))
-  await sharp(logo).resize(192).png().toFile(join(pub, 'logo-192.png'))
-  await sharp(logo).resize(32).png().toFile(join(pub, 'favicon-32.png'))
-  await sharp(logo).resize(180).flatten({ background: '#ffffff' }).png().toFile(join(pub, 'apple-touch-icon.png'))
+  copyFileSync(join(logoDir, 'simbolo.svg'), join(pub, 'logo-simbolo.svg'))
+  copyFileSync(join(logoDir, 'logo-completa.svg'), join(pub, 'logo-completa.svg'))
+  copyFileSync(join(logoDir, 'simbolo.svg'), join(pub, 'favicon.svg'))
+  const svg = (f) => sharp(join(logoDir, f), { density: 600 })
+  await svg('simbolo.svg').resize(32, 32, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(join(pub, 'favicon-32.png'))
+  await svg('logo-completa.svg').resize(180, 180).flatten({ background: '#ffffff' }).png().toFile(join(pub, 'apple-touch-icon.png'))
+  await svg('logo-completa.svg').resize(512, 512).png().toFile(join(pub, 'logo-512.png'))
 }
 
 // Imagem de compartilhamento (Open Graph) a partir da fachada, se existir.

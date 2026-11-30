@@ -8,3 +8,7 @@ public/apple-touch-icon.png
 src/fotos.gen.json
 .vercel
 *.zip
+public/logo-simbolo.svg
+public/logo-completa.svg
+public/favicon.svg
+public/logo-512.png

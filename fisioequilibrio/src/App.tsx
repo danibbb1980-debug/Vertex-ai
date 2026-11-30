@@ -20,7 +20,7 @@ const wrap = 'mx-auto max-w-[78rem] px-4 sm:px-8'
 function Marca({ pequeno = false }: { pequeno?: boolean }) {
   return (
     <span className="flex items-center gap-3">
-      <img src="/logo-96.png" width="44" height="44" alt="" className="h-11 w-11 rounded-full bg-white" />
+      <img src="/logo-simbolo.svg" width="48" height="45" alt="" className="h-[2.85rem] w-12" />
       <span className="leading-tight">
         <span className={`display block text-petroleo ${pequeno ? 'text-lg' : 'text-xl'}`} style={{ letterSpacing: '-0.01em' }}>
           {CONFIG.marca}
@@ -529,7 +529,7 @@ function Rodape() {
     <footer className="border-t fio pb-28 pt-14 lg:pb-14">
       <div className={`${wrap} grid gap-10 lg:grid-cols-12`}>
         <div className="lg:col-span-5">
-          <Marca />
+          <img src="/logo-completa.svg" width="128" height="128" alt="Logo da FisioEquilíbrio: Movimento é vida." loading="lazy" className="h-32 w-32 rounded-full shadow-[0_0_0_1px_rgba(14,74,90,0.12)]" />
           <p className="mt-5 text-cinza">
             {CONFIG.marca} | {CONFIG.descritor}
           </p>
