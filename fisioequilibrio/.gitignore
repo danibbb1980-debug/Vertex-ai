@@ -1,0 +1,10 @@
+node_modules
+dist
+public/fotos
+public/og.jpg
+public/logo-*.png
+public/favicon-32.png
+public/apple-touch-icon.png
+src/fotos.gen.json
+.vercel
+*.zip
