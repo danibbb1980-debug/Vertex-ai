@@ -1,0 +1,313 @@
+@import "@fontsource/lexend-exa/latin-300.css";
+@import "@fontsource/hanken-grotesk/latin-400.css";
+@import "@fontsource/hanken-grotesk/latin-600.css";
+@import "tailwindcss";
+
+@theme {
+  --color-papel: #fbfaf6;
+  --color-petroleo: #0e5e6f;
+  --color-fundo: #0a3f4b;
+  --color-salvia: #9dbb8c;
+  --color-salvia-claro: #e6eedf;
+  --color-ardosia: #4a5e63;
+  --color-tinta: #1d3237;
+  --color-fio: #d9ddd3;
+
+  --font-display: "Lexend Exa", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --faixa: 0px;
+  --header: 64px;
+}
+:root[data-rascunho="true"] {
+  --faixa: 30px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--faixa) + var(--header) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-petroleo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.escuro :focus-visible {
+  outline-color: var(--color-salvia);
+}
+
+@layer components {
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+
+.rotulo {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+  position: relative;
+  isolation: isolate;
+}
+.btn-primario {
+  background: var(--color-petroleo);
+  color: #fff;
+}
+.btn-primario:hover {
+  background: var(--color-fundo);
+}
+.btn-contorno {
+  border: 1px solid currentColor;
+  color: var(--color-petroleo);
+}
+.btn-contorno:hover {
+  background: var(--color-salvia-claro);
+}
+.escuro .btn-primario {
+  background: var(--color-papel);
+  color: var(--color-fundo);
+}
+.escuro .btn-primario:hover {
+  background: var(--color-salvia-claro);
+}
+.escuro .btn-contorno {
+  color: var(--color-papel);
+}
+.escuro .btn-contorno:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+/* Efeito sutil: o pequeno arco do ícone se desloca no hover */
+.btn .seta-arco {
+  transition: transform 0.25s ease;
+}
+.btn:hover .seta-arco {
+  transform: translate(2px, -2px);
+}
+
+.link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Campos do formulário */
+.campo {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid #b9c2bf;
+  border-radius: 12px;
+  background: #fff;
+  padding: 0.75rem 0.95rem;
+  font: inherit;
+  color: var(--color-tinta);
+}
+.campo:focus {
+  outline: 2px solid var(--color-petroleo);
+  outline-offset: 1px;
+  border-color: var(--color-petroleo);
+}
+.campo[aria-invalid="true"] {
+  border-color: #a3362b;
+}
+select.campo {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%230E5E6F' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+}
+
+/* ---------- Mecanismo (a): título revelado por linha ---------- */
+.linha-mascara {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.linha {
+  display: inline-block;
+}
+html.js .titulo .linha {
+  transform: translateY(105%);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+html.js .titulo.visto .linha {
+  transform: none;
+}
+
+/* ---------- Mecanismo (b): pequeno arco que se desenha sob o título ---------- */
+.arco-titulo path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+html.js .titulo .arco-titulo path {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.35s;
+}
+html.js .titulo .arco-titulo circle {
+  opacity: 0;
+  transition: opacity 0.3s ease 1.15s;
+}
+html.js .titulo.visto .arco-titulo path {
+  stroke-dashoffset: 0;
+}
+html.js .titulo.visto .arco-titulo circle {
+  opacity: 1;
+}
+
+/* ---------- Assinatura: a trajetória no hero ---------- */
+.trajetoria path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-width: 2.3;
+}
+.trajetoria ellipse {
+  rx: 4px;
+  ry: 4px;
+}
+@media (min-width: 768px) {
+  .trajetoria path {
+    stroke-width: 1.2;
+  }
+  .trajetoria ellipse {
+    rx: 2.2px;
+    ry: 2.2px;
+  }
+}
+@media (min-width: 1200px) {
+  .trajetoria path {
+    stroke-width: 0.9;
+  }
+  .trajetoria ellipse {
+    rx: 1.7px;
+    ry: 1.7px;
+  }
+}
+.mascara {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.mascara > span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .trajetoria path {
+    animation: desenha 1.6s cubic-bezier(0.55, 0.1, 0.25, 1) 0.15s both;
+  }
+  html.js .trajetoria ellipse {
+    animation: aparece 0.4s ease 1.65s both;
+  }
+  html.js .mascara > span {
+    animation: sobe 1s cubic-bezier(0.2, 0.7, 0.1, 1) var(--atraso, 0s) both;
+  }
+}
+@keyframes desenha {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sobe {
+  from {
+    transform: translateY(102%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .titulo .linha,
+  html.js .titulo .arco-titulo path,
+  html.js .titulo .arco-titulo circle {
+    transition: none;
+    transform: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Acordeão: altura animada só com CSS (grid 0fr -> 1fr) */
+.painel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease;
+}
+.painel[data-aberto="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .painel {
+    transition: none;
+  }
+}
