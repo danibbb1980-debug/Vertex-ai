@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="64.00" fill="none" stroke="#3B4448" stroke-width="9.00" stroke-dasharray="67.02 402.12" transform="rotate(210 100 100)"/>
+  <circle cx="100" cy="100" r="64.00" fill="none" stroke="#16808B" stroke-width="9.00" stroke-dasharray="75.96 402.12" transform="rotate(270 100 100)"/>
+  <circle cx="100" cy="100" r="64.00" fill="none" stroke="#3B4448" stroke-width="9.00" stroke-dasharray="119.52 402.12" transform="rotate(338 100 100)"/>
+  <circle cx="100" cy="100" r="64.00" fill="none" stroke="#1F96A0" stroke-width="9.00" stroke-dasharray="46.91 402.12" transform="rotate(445 100 100)"/>
+  <circle cx="100" cy="100" r="64.00" fill="none" stroke="#4DB6AC" stroke-width="9.00" stroke-dasharray="92.71 402.12" transform="rotate(487 100 100)"/>
+  <circle cx="100" cy="100" r="38.00" fill="none" stroke="#1F96A0" stroke-width="7.50"/>
+  <circle cx="174.63" cy="146.63" r="10.50" fill="#3B4448"/>
+  <circle cx="78.71" cy="185.39" r="10.50" fill="#3B4448"/>
+  <circle cx="12.21" cy="106.14" r="10.50" fill="#3B4448"/>
+  <circle cx="67.03" cy="18.41" r="10.50" fill="#3B4448"/>
+  <circle cx="167.41" cy="43.43" r="10.50" fill="#3B4448"/>
+</svg>
