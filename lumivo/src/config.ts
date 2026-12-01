@@ -17,17 +17,15 @@ export interface Projeto {
 export const config = {
   site: {
     url: 'https://lumivoweb.com.br',
-    titulo: 'Lumivo Web | Sites profissionais em Poços de Caldas',
+    titulo: 'Lumivo Web | Sites profissionais para todo o Brasil',
     descricao:
-      'Sites profissionais para negócios de Poços de Caldas e região. Você vê o rascunho funcionando no celular e só paga se aprovar.',
+      'Sites profissionais para profissionais de saúde e negócios locais de todo o Brasil. Você vê o rascunho funcionando no celular e só paga se aprovar.',
     /** true = noindex em 3 camadas + faixa de rascunho visível */
     rascunho: false,
   },
   secoes: {
     projetos: false,
   },
-  mostrarPreco: false,
-  preco: 'Site completo em pagamento único, parcelável',
 
   marca: {
     nome: 'Lumivo Web',
@@ -37,12 +35,13 @@ export const config = {
     whatsapp: '5535984487206',
     whatsappExibicao: '(35) 98448-7206',
     instagram: '@lumivoweb',
-    email: 'pedrobbb1980@gmail.com',
-    cidade: 'Poços de Caldas, MG',
+    email: 'contato@lumivoweb.com.br',
+    atendimento: 'Todo o Brasil, 100% online',
+    sede: 'Sede em Poços de Caldas, MG',
     cnpj: '69.778.493/0001-91',
   },
   hero: {
-    rotulo: 'Sites profissionais · Poços de Caldas',
+    rotulo: 'Sites profissionais · Todo o Brasil',
     linhasTitulo: ['Veja seu site', 'pronto antes', 'de pagar.'],
     palavraEnfase: 'antes de pagar',
     texto:
@@ -50,7 +49,7 @@ export const config = {
     provas: [
       { rotulo: 'Rascunho primeiro', dado: 'você vê pronto, sem compromisso' },
       { rotulo: 'Pagamento depois', dado: 'só depois de aprovar' },
-      { rotulo: 'Após publicar', dado: '30 dias de ajustes sem custo' },
+      { rotulo: 'Após publicar', dado: '30 dias de ajustes de texto e foto sem custo' },
     ],
     ctaPrincipal: 'Quero ver meu rascunho',
     ctaSecundario: 'Ver como funciona',
@@ -68,12 +67,14 @@ export const config = {
       { numero: '01', titulo: 'Atrair', texto: 'SEO técnico e página rápida para ser encontrado.' },
       { numero: '02', titulo: 'Convencer', texto: 'Design e texto específicos para o seu serviço.' },
       { numero: '03', titulo: 'Converter', texto: 'Botão e formulário que abrem o WhatsApp.' },
-      { numero: '04', titulo: 'Manter', texto: '30 dias de ajustes sem custo depois de publicar.' },
+      { numero: '04', titulo: 'Manter', texto: 'Ajustes de texto e foto sem custo nos primeiros 30 dias. Depois, a mensalidade cobre hospedagem, domínio e ajustes.' },
     ],
   },
   tecnologia: {
     rotulo: '(02) Tecnologia',
-    titulo: 'Código feito à mão, hospedagem sem mensalidade.',
+    titulo: 'Código feito à mão, rápido no celular.',
+    texto:
+      'Site leve, que abre rápido até no 4G. A hospedagem profissional está inclusa na mensalidade, e o SEO técnico básico já vem configurado.',
     itens: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite', 'Cloudflare Pages', 'WhatsApp'],
   },
   seletorDispositivo: {
@@ -90,7 +91,7 @@ export const config = {
       { numero: '01', titulo: 'Site profissional', texto: 'Completo, rápido e feito para o seu segmento.', ilustracao: 'toggle' },
       { numero: '02', titulo: 'Agendamento pelo WhatsApp', texto: 'Formulário com serviço, dia e horário que abre a conversa já preenchida.', ilustracao: 'switch' },
       { numero: '03', titulo: 'Pronto para o Google', texto: 'SEO técnico básico, sem promessa de posição.', ilustracao: 'caixas' },
-      { numero: '04', titulo: 'Domínio no seu nome', texto: 'Você é dono do endereço. Hospedagem sem mensalidade.', ilustracao: 'tipografia' },
+      { numero: '04', titulo: 'Domínio no seu nome', texto: 'Registrado no seu nome. Se cancelar, o site e o domínio são seus.', ilustracao: 'tipografia' },
     ] as { numero: string; titulo: string; texto: string; ilustracao: Ilustracao }[],
   },
   metodo: {
@@ -99,31 +100,70 @@ export const config = {
     passos: [
       { titulo: 'Conversa', texto: 'Pelo WhatsApp: você manda logo, Instagram e Google Maps.', icone: 'conversa' },
       { titulo: 'Rascunho', texto: 'Você recebe o link do site funcionando, sem compromisso.', icone: 'rascunho' },
-      { titulo: 'Ajustes', texto: 'Pedimos o que você quiser mudar até ficar do seu jeito.', icone: 'ajustes' },
-      { titulo: 'Publicação', texto: 'Aprovou? Pagamento, publicação no seu domínio e 30 dias de ajustes.', icone: 'publicacao' },
+      { titulo: 'Ajustes', texto: 'Você pede os ajustes de texto e foto e nós fazemos nos primeiros 30 dias, sem custo.', icone: 'ajustes' },
+      { titulo: 'Publicação', texto: 'Aprovou? Você paga em até 6x e o site vai ao ar no seu domínio.', icone: 'publicacao' },
     ] as { titulo: string; texto: string; icone: IconeMetodo }[],
+  },
+  /** Oferta: fonte única. Mesmo preço, ordem e redação em todo o site. */
+  oferta: {
+    rotulo: '(06) Investimento',
+    titulo: 'Quanto custa',
+    preco: 'R$797',
+    precoCondicao: 'em até 6x, só depois de aprovar o rascunho',
+    mensalidade: 'R$69 por mês a partir do 2º mês',
+    blocos: [
+      { titulo: 'Site', texto: 'Site completo por R$797, em até 6x. Você paga só depois de aprovar o rascunho.' },
+      { titulo: 'Primeiros 30 dias', texto: 'Ajustes de texto e foto gratuitos.' },
+      {
+        titulo: 'Mensalidade',
+        texto: 'A partir do 2º mês, R$69 por mês com hospedagem, domínio e ajustes pontuais de texto e foto, sem limite de quantidade. Mudanças maiores, como páginas novas ou redesign, são combinadas à parte.',
+      },
+    ],
+    dominio: 'O domínio fica registrado no seu nome. Se cancelar, o site e o domínio são seus.',
+  },
+  faq: {
+    rotulo: '(07) Perguntas',
+    titulo: 'Perguntas frequentes',
+    itens: [
+      {
+        pergunta: 'Quanto custa?',
+        resposta: 'R$797, em até 6x, com pagamento só depois de aprovar. Depois dos 30 primeiros dias, mensalidade de R$69 com hospedagem, domínio e ajustes de texto e foto.',
+      },
+      {
+        pergunta: 'O que a mensalidade inclui?',
+        resposta: 'Hospedagem, domínio e ajustes pontuais de texto e foto, sem limite de quantidade. Páginas novas e redesign são combinados à parte.',
+      },
+      { pergunta: 'O domínio é meu?', resposta: 'Sim, fica registrado no seu nome. Se cancelar, o site e o domínio são seus.' },
+      {
+        pergunta: 'Posso ver antes de pagar?',
+        resposta: 'Sim. Fazemos um rascunho personalizado, sem compromisso, e o pagamento só acontece depois da sua aprovação.',
+      },
+      { pergunta: 'Posso cancelar?', resposta: 'Sim. Ao cancelar, o site e o domínio ficam com você.' },
+    ],
   },
   projetos: [] as Projeto[],
   cta: {
     titulo: 'Quer ver o seu site pronto?',
-    texto: 'Responda cinco perguntas rápidas. Eu monto o rascunho e te mando o link pelo WhatsApp. Você só decide depois de ver.',
+    texto: 'Responda quatro perguntas rápidas. Eu monto o rascunho e te mando o link pelo WhatsApp. Você só decide depois de ver.',
     botao: 'Quero ver meu rascunho',
   },
   sobre: {
-    rotulo: '(06) Sobre',
+    rotulo: '(08) Sobre',
     // PEDRO: revise este texto; ele só usa fatos já confirmados.
     texto:
-      'Sou o Pedro, da Lumivo, em Poços de Caldas. Crio sites para profissionais e empresas locais, com um combinado simples: você vê pronto antes de decidir.',
+      'Sou o Pedro, da Lumivo. Crio sites para profissionais de saúde e negócios locais de todo o Brasil, com um combinado simples: você vê pronto antes de decidir.',
     foto: '', // vazio = sem foto
   },
   quiz: {
     areas: [
+      'Saúde (fisioterapia, odontologia, psicologia, nutrição, outras)',
       'Estética e beleza',
-      'Odontologia e saúde',
       'Advocacia e serviços profissionais',
       'Comércio e alimentação',
       'Outra área',
     ],
+    /** Opção que abre o campo "Qual?" */
+    areaOutra: 'Outra área',
     temSite: ['Não tenho', 'Tenho, mas está desatualizado', 'Tenho e quero refazer'],
   },
 }

@@ -52,3 +52,16 @@ Testei Bricolage Grotesque, Instrument Sans, Onest e Geist no título real ("Vej
 
 ## Indexação
 `config.site.rascunho = false`: é o site oficial em lumivoweb.com.br. Com `true`, o build aplica noindex em 3 camadas (meta robots, `robots.txt` Disallow, `X-Robots-Tag` em `_headers`) e mostra a faixa "Rascunho para avaliação".
+
+## Atualização de 01/12/2026
+- **Oferta:** R$797 em até 6x (após aprovar), 30 dias de ajustes de texto e foto gratuitos, R$69/mês a partir do 2º mês, domínio no nome do cliente. Fica em `config.oferta` e `config.faq` e aparece na seção "(06) Investimento", no FAQ "(07)" e no JSON-LD (`Offer` + `FAQPage`).
+- **Recorte nacional:** título, descrição, manifest, og.png e `areaServed` (Brasil). Poços de Caldas fica só como sede.
+- **Contraste:** `--texto-3` subiu de 42% para 60% (AA). Rótulos mono foram para 12 px; notas, erros e textos de apoio para 16 px.
+- **Formulário em 4 etapas:**
+  - Cidade virou campo opcional.
+  - Entrou o link do Google Maps.
+  - "Outra área" pede o texto.
+  - O painel acompanha o `visualViewport`, e os botões ficam presos à base da área visível.
+- **WhatsApp:** no celular abre na mesma aba (`location.href` para wa.me), sem aba em branco, com o estado "Abrindo o WhatsApp...". No desktop continua abrindo em aba nova.
+- **Leads:** Worker `lumivo` (mesmo nome do que já está publicado) com assets + `/api/lead` gravando no D1 `lumivo-leads`, que foi criado pelo conector Cloudflare em 01/12. Pages Functions não foram usadas porque o site publicado é um Worker, não um projeto Pages.
+- **Seção Sobre:** saiu "em Poços de Caldas"; o texto agora diz "profissionais de saúde e negócios locais de todo o Brasil".

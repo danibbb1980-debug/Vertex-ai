@@ -1,5 +1,7 @@
 # QA — site da Lumivo Web
 
+> Atualização de 01/12/2026 (oferta nova, correções e formulário em 4 etapas) no fim deste arquivo.
+
 Ambiente: build de produção (`npm run build`), servido localmente com gzip. Capturas com Playwright/Chromium. Lighthouse 12 em modo mobile padrão (4G simulado, CPU 4×). Data: 25/11/2026.
 
 ## Passada 1: visual
@@ -19,7 +21,7 @@ Capturas da página inteira, rolando, em **390×844, 360×640, 768×1024 e 1440�
 - [x] Serviços: divisória desenha; micro-ilustrações só rodam visíveis (IntersectionObserver + aba ativa).
 - [x] Método: linha preenche, passos acendem, o check final desenha (confirmado com espera de 2,5 s).
 - [x] Quiz (script `scripts/qa-quiz.cjs`): menu abre e fecha com Esc, foco volta ao hambúrguer; nome vazio treme e mostra erro inline; WhatsApp "3599" é recusado; Voltar preserva a área escolhida; resumo correto; Enviar abre o WhatsApp; Esc fecha, foco volta a "Quero ver meu rascunho", rolagem destravada.
-  Mensagem gerada: `Olá, sou Maria Souza, do Clínica Bella (Poços de Caldas). Área: Estética e beleza. Site atual: Não tenho. Meu Instagram: @clinicabella. Quero ver o rascunho do meu site.` → `https://wa.me/5535984487206?text=…`
+  Mensagem gerada (versão de 25/11, substituída em 01/12). → `https://wa.me/5535984487206?text=…`
 - [x] Movimento reduzido (emulado): título sem transform, texto inteiro sem divisão por palavra, marquee vira lista sem animação, pilha e CTA sem sticky, quiz abre sem o flash e com foco no campo.
 - [x] Teclado: ordem de Tab lógica (pular para o conteúdo → logo → CTA → menu → hero → chips → CTA → contatos), foco visível em todos.
 
@@ -58,3 +60,53 @@ CSS: 9 KB gzip, inline no HTML. Fontes: 18 + 18 + 8 KB.
 - Teclado virtual real em iOS/Android (o código usa `100dvh`, `scrollIntoView({block:'center'})` no foco e rolagem interna). Testar num celular de verdade.
 - Abertura real do WhatsApp: a rede do ambiente bloqueia wa.me. O link gerado foi conferido acima.
 - Profile de 5 s de scroll no mobile emulado: não gravado. TBT de 40 a 70 ms no Lighthouse.
+
+
+---
+
+## Atualização de 01/12/2026
+
+### Verificação
+- Build sem erros nem avisos novos (`tsc` do site e do Worker).
+- Busca por "197", "gratuit", "grátis", "sem custo", "sem mensalidade", "Poços de Caldas", "gmail", "pedrobbb":
+  - "sem custo" e "gratuitos" só aparecem para os 30 dias de ajustes, como na oferta.
+  - Poços de Caldas só aparece como sede (rodapé, privacidade, endereço no JSON-LD).
+  - Nenhum "gmail" nem "pedrobbb" em lugar nenhum.
+- 360, 390, 430 e 1440 px: sem rolagem horizontal. A tag do hero começa 44 px abaixo do topo fixo nos três tamanhos de celular.
+
+### Formulário (390×844, emulação iPhone, Worker + D1 local): `scripts/qa-quiz.cjs`
+Todos OK:
+- Nome e negócio vazios: 2 erros inline.
+- Enter no nome vai ao negócio; Enter no último campo = Continuar.
+- Com a área visível reduzida a 420 px (teclado aberto), o Continuar fica visível.
+- WhatsApp "3599", Instagram com espaço e Maps sem http: 3 erros.
+- Nada vai ao servidor antes de passar da etapa do WhatsApp.
+- "Outra área" abre o campo "Qual?" (vazio dá erro).
+- O resumo mostra cidade, Maps e "Outra área (Pet shop)".
+- Voltar preserva; Refazer volta ao início com os dados.
+- O botão mostra "Abrindo o WhatsApp...", nenhuma aba nova é aberta, e sem troca de app aparece o agradecimento.
+- Mensagem: `Olá, sou Maria Souza, do Clínica Bella (Campinas). Área: Outra área (Pet shop). Site atual: Não tenho. Meu Instagram: @clinicabella. Google Maps: https://maps.app.goo.gl/abc123. Quero ver o rascunho do meu site.`
+
+### Endpoint /api/lead (wrangler dev + D1 local)
+- Válido: 201.
+- Atualização: 200, e o estágio não regride.
+- WhatsApp, Maps ou Instagram inválidos: 400.
+- Honeypot: 204, sem gravar.
+- Corpo de 5 KB: 413.
+- GET: 405.
+- Origem de fora: 403.
+- 6º lead novo do mesmo IP em 10 min: 429.
+
+### Lighthouse mobile (3 execuções, gzip)
+| Execução | Performance | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| 1 | 98 | 100 | 100 | 100 | 2,1 s | 0 | 90 ms |
+| 2 | 98 | 100 | 100 | 100 | 2,0 s | 0 | 60 ms |
+| 3 | 98 | 100 | 100 | 100 | 2,1 s | 0 | 90 ms |
+
+Sem queda em relação à versão de 25/11. JS inicial: 117 KB gzip.
+
+### Não verificado aqui
+- Navegador interno do Instagram num iPhone real: o popup de salvar informações e o teclado de verdade.
+- Abertura real do app do WhatsApp.
+- Deploy e o endpoint em produção: este ambiente não consegue publicar (ver README, seção Deploy).

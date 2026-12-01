@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { config } from '../../config'
 import { MarcaLumivo } from '../Logo'
@@ -7,27 +7,36 @@ import { useFocoPreso } from '../useFocoPreso'
 import { travarRolagem } from '../../motion/useLenis'
 import { useReducedMotion } from '../../motion/useReducedMotion'
 import { dur, ease, stagger } from '../../motion/tokens'
-import { enviarLead, formatarWhatsapp, linkWhatsapp, respostasVazias, whatsappValido, type Respostas } from './mensagem'
+import {
+  areaFinal,
+  formatarWhatsapp,
+  instagramValido,
+  linkWhatsapp,
+  mapsValido,
+  normalizarInstagram,
+  respostasVazias,
+  whatsappValido,
+  type Respostas,
+} from './mensagem'
+import { novoIdLead, registrarLead } from './lead'
 
-const TOTAL = 5
-const RESUMO = 5
-const SUCESSO = 6
+const TOTAL = 4
+const RESUMO = 4
+const SUCESSO = 5
 
 type Erros = Partial<Record<keyof Respostas, string>>
 
 const sacode = { x: [0, -6, 6, -6, 6, -3, 0], transition: { duration: 0.3 } }
 const TREMOR = { t0: sacode, t1: sacode, parado: { x: 0 } }
 
-function Campo({ id, rotulo, erro, tremer, children }: { id: string; rotulo: string; erro?: string; tremer: number; children: ReactNode }) {
+const TITULOS = ['Seu nome e o do seu negócio', 'Seu WhatsApp e onde te encontrar', 'Qual a sua área?', 'Você já tem site?']
+
+function Campo({ id, rotulo, erro, ajuda, tremer, children }: { id: string; rotulo: string; erro?: string; ajuda?: ReactNode; tremer: number; children: ReactNode }) {
   return (
-    <m.div
-      className={`campo ${erro ? 'campo--erro' : ''}`}
-      // alterna entre duas variantes iguais para repetir o tremor sem remontar o campo
-      variants={TREMOR}
-      animate={erro ? `t${tremer % 2}` : 'parado'}
-    >
+    <m.div className={`campo ${erro ? 'campo--erro' : ''}`} variants={TREMOR} animate={erro ? `t${tremer % 2}` : 'parado'}>
       <label className="rotulo" htmlFor={id}>{rotulo}</label>
       {children}
+      {ajuda && !erro && <p className="campo__ajuda" id={`${id}-ajuda`}>{ajuda}</p>}
       {erro && <p className="campo__erro" id={`${id}-erro`} role="alert">{erro}</p>}
     </m.div>
   )
@@ -49,8 +58,12 @@ function Opcoes({ nome, opcoes, valor, onEscolher }: { nome: string; opcoes: str
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0, scale: escolhida === o ? 1.01 : 1 }}
             transition={{ delay: escolhida ? 0 : i * stagger.opcoes, duration: escolhida === o ? 0.3 : dur.curta }}
+            // avança ao fim da animação de seleção (0,3 s), sem setTimeout
             onAnimationComplete={() => {
-              if (escolhida === o) onEscolher(o)
+              if (escolhida === o) {
+                setEscolhida(null)
+                onEscolher(o)
+              }
             }}
             onClick={() => setEscolhida(o)}
           >
@@ -69,10 +82,14 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
   const [r, setR] = useState<Respostas>(respostasVazias)
   const [erros, setErros] = useState<Erros>({})
   const [tremer, setTremer] = useState(0)
+  const [abrindo, setAbrindo] = useState(false)
+  const [honeypot, setHoneypot] = useState('')
   const reduzido = useReducedMotion()
   const [flash, setFlash] = useState(true)
   const painelRef = useRef<HTMLDivElement>(null)
+  const raizRef = useRef<HTMLDivElement>(null)
   const corpoRef = useRef<HTMLDivElement>(null)
+  const leadId = useRef(novoIdLead())
   const uid = useId()
 
   useEffect(() => {
@@ -80,33 +97,84 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
     return () => travarRolagem(false)
   }, [])
 
-  useFocoPreso(painelRef, true, onFechar)
+  useFocoPreso(raizRef, true, onFechar)
+
+  // Teclado virtual: o painel acompanha a área visível (visualViewport) e o campo focado fica no centro.
+  useEffect(() => {
+    const vv = window.visualViewport
+    const raiz = raizRef.current
+    if (!vv || !raiz) return
+    const atualizar = () => {
+      raiz.style.setProperty('--vvh', `${vv.height}px`)
+      raiz.style.setProperty('--vvt', `${vv.offsetTop}px`)
+      const ativo = document.activeElement
+      if (ativo instanceof HTMLInputElement && raiz.contains(ativo)) ativo.scrollIntoView({ block: 'center' })
+    }
+    atualizar()
+    vv.addEventListener('resize', atualizar)
+    vv.addEventListener('scroll', atualizar)
+    return () => {
+      vv.removeEventListener('resize', atualizar)
+      vv.removeEventListener('scroll', atualizar)
+    }
+  }, [])
 
   // Foco no primeiro campo de cada etapa.
   useEffect(() => {
     if (flash && !reduzido) return
-    const el = corpoRef.current?.querySelector<HTMLElement>('input, .opcao, .resumo__enviar, .sucesso a')
+    const el = corpoRef.current?.querySelector<HTMLElement>('input:not(.hp), .opcao, .resumo__enviar, .sucesso a')
     el?.focus({ preventScroll: true })
   }, [passo, flash, reduzido])
+
+  // Mobile: quando o app do WhatsApp assume a tela, a página fica oculta; ao voltar, mostra o agradecimento.
+  useEffect(() => {
+    if (!abrindo) return
+    const aoOcultar = () => {
+      if (document.visibilityState === 'hidden') {
+        setDirecao(1)
+        setPasso(SUCESSO)
+        setAbrindo(false)
+      }
+    }
+    document.addEventListener('visibilitychange', aoOcultar)
+    // se o app não abrir (sem WhatsApp instalado), mostra a tela com o botão de novo
+    const reserva = window.setTimeout(() => {
+      setDirecao(1)
+      setPasso(SUCESSO)
+      setAbrindo(false)
+    }, 2500)
+    return () => {
+      document.removeEventListener('visibilitychange', aoOcultar)
+      window.clearTimeout(reserva)
+    }
+  }, [abrindo])
 
   const set = (k: keyof Respostas, v: string) => {
     setR((a) => ({ ...a, [k]: v }))
     if (erros[k]) setErros((e) => ({ ...e, [k]: undefined }))
   }
 
-  const ir = useCallback((novo: number) => {
-    setDirecao(novo > passo ? 1 : -1)
-    setPasso(novo)
-  }, [passo])
+  const ir = useCallback(
+    (novo: number) => {
+      setDirecao(novo > passo ? 1 : -1)
+      setErros({})
+      setPasso(novo)
+    },
+    [passo],
+  )
 
   const validar = (): Erros => {
     const e: Erros = {}
-    if (passo === 0 && !r.nome.trim()) e.nome = 'Escreva como você quer ser chamado.'
-    if (passo === 1) {
+    if (passo === 0) {
+      if (!r.nome.trim()) e.nome = 'Escreva seu nome.'
       if (!r.negocio.trim()) e.negocio = 'Escreva o nome do seu negócio.'
-      if (!r.cidade.trim()) e.cidade = 'Escreva a cidade.'
     }
-    if (passo === 2 && !whatsappValido(r.whatsapp)) e.whatsapp = 'Use DDD + número, por exemplo (35) 99999-9999.'
+    if (passo === 1) {
+      if (!whatsappValido(r.whatsapp)) e.whatsapp = 'Use DDD + número, ex.: (35) 99999-9999.'
+      if (!instagramValido(r.instagram)) e.instagram = 'Sem espaços. Só letras, números, ponto e _.'
+      if (!mapsValido(r.maps)) e.maps = 'Cole o link completo, começando com http.'
+    }
+    if (passo === 2 && r.area === config.quiz.areaOutra && !r.areaOutra.trim()) e.areaOutra = 'Escreva a sua área.'
     return e
   }
 
@@ -116,47 +184,73 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
     if (Object.keys(e).length) {
       setErros(e)
       setTremer((t) => t + 1)
-      const primeiro = Object.keys(e)[0]
-      document.getElementById(`${uid}-${primeiro}`)?.focus()
+      document.getElementById(`${uid}-${Object.keys(e)[0]}`)?.focus()
       return
     }
+    if (passo === 1) registrarLead(leadId.current, 'contato', r, honeypot)
+    if (passo === 2) registrarLead(leadId.current, 'area', r, honeypot)
     ir(passo + 1)
   }
 
-  const focoVisivel = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.currentTarget.scrollIntoView({ block: 'center', behavior: reduzido ? 'auto' : 'smooth' })
+  /** Enter/"Próximo" do teclado: vai ao próximo campo; no último, envia a etapa. */
+  const aoTeclar = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return
+    const campos = Array.from(e.currentTarget.form?.querySelectorAll<HTMLInputElement>('input:not(.hp)') ?? [])
+    const i = campos.indexOf(e.currentTarget)
+    if (i > -1 && i < campos.length - 1) {
+      e.preventDefault()
+      campos[i + 1].focus()
+    }
   }
 
   const input = (k: keyof Respostas, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <input
       id={`${uid}-${k}`}
+      name={k}
       className="campo__input"
       value={r[k]}
       onChange={(e) => set(k, k === 'whatsapp' ? formatarWhatsapp(e.target.value) : e.target.value)}
-      onFocus={focoVisivel}
+      onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'center', behavior: reduzido ? 'auto' : 'smooth' })}
+      onKeyDown={aoTeclar}
       aria-invalid={!!erros[k]}
-      aria-describedby={erros[k] ? `${uid}-${k}-erro` : undefined}
+      aria-describedby={erros[k] ? `${uid}-${k}-erro` : props['aria-describedby']}
       {...props}
     />
   )
 
-  const titulos = [
-    'Como posso te chamar?',
-    'Qual o nome do seu negócio e a cidade?',
-    'Seu WhatsApp e Instagram',
-    'Qual a sua área?',
-    'Você já tem site?',
-  ]
+  const enviar = () => {
+    if (abrindo) return
+    registrarLead(leadId.current, 'enviado', r, honeypot)
+    const url = linkWhatsapp(r)
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      // celular: navega na mesma aba (sem abrir aba em branco) e o sistema passa para o app
+      setAbrindo(true)
+      window.location.href = url
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer')
+      ir(SUCESSO)
+    }
+  }
 
-  const resumo: [string, string][] = [
-    ['Nome', r.nome],
-    ['Negócio', r.negocio],
-    ['Cidade', r.cidade],
-    ['WhatsApp', r.whatsapp],
-    ['Instagram', r.instagram],
-    ['Área', r.area],
-    ['Site atual', r.temSite],
-  ].filter(([, v]) => v.trim()) as [string, string][]
+  const aviso = (
+    <>
+      Usamos seus dados só para montar e enviar o seu rascunho e falar com você pelo WhatsApp.{' '}
+      <a href="/privacidade/" target="_blank" rel="noopener">Privacidade</a>
+    </>
+  )
+
+  const resumo: [string, string][] = (
+    [
+      ['Nome', r.nome],
+      ['Negócio', r.negocio],
+      ['WhatsApp', r.whatsapp],
+      ['Instagram', normalizarInstagram(r.instagram)],
+      ['Cidade', r.cidade],
+      ['Google Maps', r.maps],
+      ['Área', r.area ? areaFinal(r) : ''],
+      ['Site atual', r.temSite],
+    ] as [string, string][]
+  ).filter(([, v]) => v.trim())
 
   const variantes = {
     entra: (d: number) => ({ opacity: 0, x: reduzido ? 0 : 24 * d }),
@@ -164,58 +258,123 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
     sai: (d: number) => ({ opacity: 0, x: reduzido ? 0 : -24 * d, transition: { duration: reduzido ? 0.15 : 0.2 } }),
   }
 
+  const continuar = (
+    <button type="submit" className="botao botao--primario quiz__continuar">
+      Continuar
+      <Seta className="botao__seta" />
+    </button>
+  )
+  const voltar = passo > 0 && (
+    <button type="button" className="botao botao--contorno" onClick={() => ir(passo - 1)}>
+      Voltar
+    </button>
+  )
+
   let conteudo: ReactNode
   if (passo < TOTAL) {
+    const outra = passo === 2 && r.area === config.quiz.areaOutra
     conteudo = (
-      <form onSubmit={avancar} noValidate className="quiz__form">
+      <form onSubmit={avancar} noValidate className="quiz__form" autoComplete="on">
         <fieldset>
-          <legend className="quiz__pergunta">{titulos[passo]}</legend>
+          <legend className="quiz__pergunta">{TITULOS[passo]}</legend>
           {passo === 0 && (
-            <Campo id={`${uid}-nome`} rotulo="Seu nome" erro={erros.nome} tremer={tremer}>
-              {input('nome', { autoComplete: 'given-name', enterKeyHint: 'next' })}
-            </Campo>
+            <>
+              <Campo id={`${uid}-nome`} rotulo="Seu nome" erro={erros.nome} tremer={tremer}>
+                {input('nome', { autoComplete: 'name', autoCapitalize: 'words', enterKeyHint: 'next' })}
+              </Campo>
+              <Campo id={`${uid}-negocio`} rotulo="Nome do negócio" erro={erros.negocio} tremer={tremer}>
+                {input('negocio', { autoComplete: 'off', autoCapitalize: 'words', enterKeyHint: 'go' })}
+              </Campo>
+            </>
           )}
           {passo === 1 && (
             <>
-              <Campo id={`${uid}-negocio`} rotulo="Nome do negócio" erro={erros.negocio} tremer={tremer}>
-                {input('negocio', { autoComplete: 'organization' })}
+              <Campo id={`${uid}-whatsapp`} rotulo="WhatsApp com DDD" erro={erros.whatsapp} ajuda={aviso} tremer={tremer}>
+                {input('whatsapp', {
+                  type: 'tel',
+                  inputMode: 'tel',
+                  autoComplete: 'tel-national',
+                  placeholder: '(35) 99999-9999',
+                  enterKeyHint: 'next',
+                  'aria-describedby': `${uid}-whatsapp-ajuda`,
+                })}
               </Campo>
-              <Campo id={`${uid}-cidade`} rotulo="Cidade" erro={erros.cidade} tremer={tremer}>
-                {input('cidade', { autoComplete: 'address-level2', enterKeyHint: 'next' })}
+              <Campo id={`${uid}-instagram`} rotulo="Instagram (opcional)" erro={erros.instagram} tremer={tremer}>
+                {input('instagram', { autoComplete: 'off', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false, placeholder: '@seunegocio', enterKeyHint: 'next' })}
               </Campo>
+              <Campo id={`${uid}-cidade`} rotulo="Cidade (opcional)" erro={erros.cidade} tremer={tremer}>
+                {input('cidade', { autoComplete: 'off', autoCapitalize: 'words', enterKeyHint: 'next' })}
+              </Campo>
+              <Campo
+                id={`${uid}-maps`}
+                rotulo="Link do Google Maps (opcional)"
+                erro={erros.maps}
+                ajuda="Se tiver, cole o link do Google Maps. Ajuda a montar o rascunho."
+                tremer={tremer}
+              >
+                {input('maps', {
+                  type: 'url',
+                  inputMode: 'url',
+                  autoComplete: 'off',
+                  autoCapitalize: 'none',
+                  autoCorrect: 'off',
+                  spellCheck: false,
+                  placeholder: 'https://maps.app.goo.gl/...',
+                  enterKeyHint: 'go',
+                  'aria-describedby': `${uid}-maps-ajuda`,
+                })}
+              </Campo>
+              {/* honeypot: invisível para pessoas */}
+              <input className="hp" tabIndex={-1} aria-hidden="true" autoComplete="off" name="hp_confirmar" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
             </>
           )}
           {passo === 2 && (
             <>
-              <Campo id={`${uid}-whatsapp`} rotulo="WhatsApp com DDD" erro={erros.whatsapp} tremer={tremer}>
-                {input('whatsapp', { type: 'tel', inputMode: 'tel', autoComplete: 'tel-national', placeholder: '(35) 99999-9999' })}
-              </Campo>
-              <Campo id={`${uid}-instagram`} rotulo="Instagram (opcional)" tremer={tremer}>
-                {input('instagram', { autoCapitalize: 'none', autoCorrect: 'off', placeholder: '@seunegocio', enterKeyHint: 'next' })}
-              </Campo>
+              <Opcoes
+                nome={TITULOS[2]}
+                opcoes={config.quiz.areas}
+                valor={r.area}
+                onEscolher={(v) => {
+                  set('area', v)
+                  if (v !== config.quiz.areaOutra) {
+                    registrarLead(leadId.current, 'area', { ...r, area: v }, honeypot)
+                    ir(3)
+                  }
+                }}
+              />
+              {outra && (
+                <div className="quiz__outra">
+                  <Campo id={`${uid}-areaOutra`} rotulo="Qual?" erro={erros.areaOutra} tremer={tremer}>
+                    {input('areaOutra', { autoComplete: 'off', maxLength: 80, enterKeyHint: 'go', autoFocus: true })}
+                  </Campo>
+                </div>
+              )}
             </>
           )}
           {passo === 3 && (
-            <Opcoes nome={titulos[3]} opcoes={config.quiz.areas} valor={r.area} onEscolher={(v) => { set('area', v); ir(4) }} />
-          )}
-          {passo === 4 && (
-            <Opcoes nome={titulos[4]} opcoes={config.quiz.temSite} valor={r.temSite} onEscolher={(v) => { set('temSite', v); ir(RESUMO) }} />
+            <Opcoes
+              nome={TITULOS[3]}
+              opcoes={config.quiz.temSite}
+              valor={r.temSite}
+              onEscolher={(v) => {
+                set('temSite', v)
+                registrarLead(leadId.current, 'tem_site', { ...r, temSite: v }, honeypot)
+                ir(RESUMO)
+              }}
+            />
           )}
         </fieldset>
-        <div className="quiz__acoes">
-          {passo > 0 && (
-            <button type="button" className="botao botao--contorno" onClick={() => ir(passo - 1)}>
-              Voltar
-            </button>
-          )}
-          {passo < 3 && (
-            <button type="submit" className="botao botao--primario quiz__continuar">
+        <div className="quiz__acoes quiz__acoes--fixo">
+          {voltar}
+          {(passo < 2 || outra) && continuar}
+          {passo === 2 && !outra && r.area && (
+            <button type="button" className="botao botao--primario quiz__continuar" onClick={() => ir(3)}>
               Continuar
               <Seta className="botao__seta" />
             </button>
           )}
-          {passo >= 3 && (passo === 3 ? r.area : r.temSite) && (
-            <button type="button" className="botao botao--primario quiz__continuar" onClick={() => ir(passo === 3 ? 4 : RESUMO)}>
+          {passo === 3 && r.temSite && (
+            <button type="button" className="botao botao--primario quiz__continuar" onClick={() => ir(RESUMO)}>
               Continuar
               <Seta className="botao__seta" />
             </button>
@@ -235,18 +394,11 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
             </m.div>
           ))}
         </dl>
-        <button
-          type="button"
-          className="botao botao--primario botao--largo resumo__enviar"
-          onClick={() => {
-            enviarLead(r)
-            ir(SUCESSO)
-          }}
-        >
-          Enviar pelo WhatsApp
-          <Seta className="botao__seta" />
+        <button type="button" className="botao botao--primario botao--largo resumo__enviar" onClick={enviar} aria-busy={abrindo} aria-live="polite">
+          {abrindo ? 'Abrindo o WhatsApp...' : 'Enviar pelo WhatsApp'}
+          {!abrindo && <Seta className="botao__seta" />}
         </button>
-        <p className="quiz__nota">Suas respostas vão só para o WhatsApp da Lumivo. Nada fica salvo neste site.</p>
+        <p className="quiz__nota">{aviso}</p>
         <div className="quiz__acoes">
           <button type="button" className="botao botao--contorno" onClick={() => ir(RESUMO - 1)}>
             Voltar
@@ -273,7 +425,7 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
             Já recebi suas respostas. Vou te chamar no WhatsApp para pedir logo, Instagram e Google Maps e montar seu rascunho.
           </p>
           <p className="quiz__nota">Se o WhatsApp não abriu, toque no botão abaixo e envie a mensagem que já vem escrita.</p>
-          <a className="botao botao--primario botao--largo" href={linkWhatsapp(r)} target="_blank" rel="noopener noreferrer">
+          <a className="botao botao--primario botao--largo" href={linkWhatsapp(r)}>
             Abrir no WhatsApp
             <Seta className="botao__seta" />
           </a>
@@ -288,8 +440,9 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
   const etapaAnunciada = passo < TOTAL ? `Pergunta ${passo + 1} de ${TOTAL}` : passo === RESUMO ? 'Resumo' : 'Enviado'
 
   return (
-    <div className="quiz" role="dialog" aria-modal="true" aria-labelledby={`${uid}-titulo`} ref={painelRef}>
+    <div className="quiz" role="dialog" aria-modal="true" aria-labelledby={`${uid}-titulo`} ref={raizRef}>
       <m.div
+        ref={painelRef}
         className="quiz__painel"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

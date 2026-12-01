@@ -1,7 +1,7 @@
 {
   "name": "Lumivo Web",
   "short_name": "Lumivo",
-  "description": "Sites profissionais em Poços de Caldas. Você vê pronto antes de pagar.",
+  "description": "Sites profissionais para todo o Brasil. Você vê pronto antes de pagar.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#08070A",

@@ -28,7 +28,7 @@
   --linha-forte: rgba(255, 244, 230, 0.22);
   --texto: #f6f2ec;
   --texto-2: rgba(246, 242, 236, 0.68);
-  --texto-3: rgba(246, 242, 236, 0.42);
+  --texto-3: rgba(246, 242, 236, 0.6);
   --luz-1: #2a1a0b;
   --luz-2: #c8873a;
   --luz-3: #f2c98b;
@@ -137,7 +137,7 @@ button {
   inset-inline: 0;
   z-index: 150;
   text-align: center;
-  font: 11px/1 var(--mono);
+  font: 12px/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
@@ -148,7 +148,7 @@ button {
 /* ---------- Tipografia ---------- */
 .rotulo {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -358,7 +358,7 @@ button {
   border-bottom: 1px solid var(--linha);
 }
 .menu__num {
-  font: 11px var(--mono);
+  font: 12px var(--mono);
   color: var(--luz-2);
   letter-spacing: 0.14em;
 }
@@ -392,7 +392,7 @@ button {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding-top: calc(var(--topo-h) + env(safe-area-inset-top) + 28px);
+  padding-top: calc(var(--topo-h) + env(safe-area-inset-top, 0px) + 44px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -1498,7 +1498,7 @@ button {
   opacity: var(--o, 1);
 }
 .cta__contato {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--texto-2);
 }
 .cta__contato a {
@@ -1587,7 +1587,7 @@ button {
   border-top: 1px solid var(--linha);
   display: grid;
   gap: 4px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--texto-3);
 }
 .rodape__base a {
@@ -1619,13 +1619,15 @@ button {
 }
 .quiz__painel {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: var(--vvt, 0px);
   background:
     radial-gradient(100% 50% at 100% 100%, rgba(42, 26, 11, 0.7), transparent 70%),
     var(--bg);
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: var(--vvh, 100dvh);
   padding-top: env(safe-area-inset-top);
 }
 .quiz__topo {
@@ -1737,7 +1739,7 @@ button {
   border-bottom-color: #ff9b85;
 }
 .campo__erro {
-  font-size: 14px;
+  font-size: 16px;
   color: #ffb4a3;
 }
 .opcoes {
@@ -1787,6 +1789,35 @@ button {
   align-items: center;
   flex-wrap: wrap;
 }
+/* botões presos à base da área visível: nunca ficam atrás do teclado */
+.quiz__acoes--fixo {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 28px var(--gutter) calc(14px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(8, 7, 10, 0), var(--bg) 20px);
+  flex-wrap: nowrap;
+}
+.campo__ajuda {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.campo__ajuda a,
+.quiz__nota a {
+  color: var(--luz-3);
+}
+.quiz__outra {
+  margin-top: 22px;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
 .quiz__continuar {
   flex: 1;
 }
@@ -1803,14 +1834,14 @@ button {
 }
 .resumo__linha dt {
   color: var(--texto-3);
-  font-size: 15px;
+  font-size: 16px;
 }
 .resumo__linha dd {
   word-break: break-word;
 }
 .quiz__nota {
   margin-top: 14px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--texto-3);
 }
 .quiz__texto {
@@ -1903,4 +1934,126 @@ button {
     height: auto;
     min-height: 100svh;
   }
+}
+
+/* ---------- Tecnologia: texto de apoio ---------- */
+.vitrine__texto {
+  margin-top: 20px;
+}
+.rodape__sede {
+  font-size: 15px;
+  color: var(--texto-3) !important;
+}
+
+/* ---------- Investimento ---------- */
+.oferta__cartao {
+  margin-top: 40px;
+  border: 1px solid rgba(242, 201, 139, 0.22);
+  border-radius: var(--raio);
+  padding: 28px 22px;
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(200, 135, 58, 0.28), rgba(42, 26, 11, 0.35) 50%, transparent 80%),
+    var(--bg-elev);
+  max-width: 880px;
+}
+.oferta__valor {
+  font-size: clamp(64px, 19vw, 128px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  color: var(--luz-3);
+}
+.oferta__condicao {
+  margin-top: 10px;
+  font-size: 18px;
+  color: var(--texto);
+}
+.oferta__mensal {
+  margin-top: 6px;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--texto);
+}
+.oferta__blocos {
+  margin-top: 28px;
+  border-top: 1px solid var(--linha);
+}
+.oferta__bloco {
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.oferta__bloco dd {
+  color: var(--texto-2);
+  max-width: 56ch;
+}
+.oferta__dominio {
+  margin-top: 20px;
+  font-size: 17px;
+  color: var(--texto);
+}
+@media (min-width: 768px) {
+  .oferta__cartao {
+    padding: 44px;
+  }
+  .oferta__bloco {
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+  }
+}
+
+/* ---------- Perguntas ---------- */
+.faq__lista {
+  margin-top: 36px;
+  border-top: 1px solid var(--linha);
+  max-width: 880px;
+}
+.faq__item {
+  border-bottom: 1px solid var(--linha);
+}
+.faq__item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px 0;
+  font-size: clamp(19px, 5vw, 24px);
+  line-height: 1.25;
+  font-weight: 500;
+  cursor: pointer;
+}
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.faq__icone {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.faq__icone::before,
+.faq__icone::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 1.5px;
+  background: var(--luz-3);
+  transition: transform var(--t-curta) var(--ease-out);
+}
+.faq__icone::after {
+  transform: rotate(90deg);
+}
+.faq__item[open] .faq__icone::after {
+  transform: rotate(0deg);
+}
+.faq__item p {
+  padding: 0 0 20px;
+  color: var(--texto-2);
+  max-width: 60ch;
 }

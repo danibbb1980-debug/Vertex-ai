@@ -11,6 +11,7 @@ const LINKS = [
   { href: '#conceito', rotulo: 'Conceito' },
   { href: '#servicos', rotulo: 'O que você recebe' },
   { href: '#metodo', rotulo: 'Como funciona' },
+  { href: '#investimento', rotulo: 'Quanto custa' },
   { href: '#sobre', rotulo: 'Sobre' },
 ]
 
@@ -114,7 +115,7 @@ export function Header() {
               >
                 {config.hero.ctaPrincipal}
               </button>
-              <p className="rotulo">{config.contato.cidade} · {config.contato.whatsappExibicao}</p>
+              <p className="rotulo">Todo o Brasil · {config.contato.whatsappExibicao}</p>
             </div>
           </m.div>
         )}

@@ -1,0 +1,22 @@
+{
+  // Site da Lumivo Web: Worker com arquivos estáticos (dist/) + endpoint /api/lead (D1).
+  // Deploy: npm run build && npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lumivo",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lumivo-leads",
+      "database_id": "1fa128c6-fb55-4dde-8765-2af0cda8b1db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

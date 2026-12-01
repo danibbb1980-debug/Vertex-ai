@@ -15,7 +15,7 @@ await build({
 })
 
 const { render, config } = await import(path.join(ssrOut, 'entry-server.js'))
-const { site, contato, marca } = config
+const { site, contato, marca, oferta, faq } = config
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,15 +30,39 @@ const jsonLd = {
   telephone: '+' + contato.whatsapp,
   taxID: contato.cnpj,
   address: { '@type': 'PostalAddress', addressLocality: 'Poços de Caldas', addressRegion: 'MG', addressCountry: 'BR' },
-  areaServed: { '@type': 'City', name: 'Poços de Caldas' },
+  areaServed: { '@type': 'Country', name: 'Brasil' },
   sameAs: ['https://instagram.com/' + contato.instagram.replace('@', '')],
+  makesOffer: {
+    '@type': 'Offer',
+    name: 'Site profissional completo',
+    price: '797.00',
+    priceCurrency: 'BRL',
+    description: oferta.blocos.map((b) => `${b.titulo}: ${b.texto}`).join(' ') + ' ' + oferta.dominio,
+    priceSpecification: [
+      { '@type': 'UnitPriceSpecification', price: '797.00', priceCurrency: 'BRL', name: 'Site completo, em até 6x' },
+      {
+        '@type': 'UnitPriceSpecification',
+        price: '69.00',
+        priceCurrency: 'BRL',
+        name: 'Mensalidade a partir do 2º mês',
+        unitCode: 'MON',
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+      },
+    ],
+  },
+}
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.itens.map((f) => ({ '@type': 'Question', name: f.pergunta, acceptedAnswer: { '@type': 'Answer', text: f.resposta } })),
 }
 
 let html = await fs.readFile(path.join(dist, 'index.html'), 'utf8')
 html = html
   .replaceAll('%DESCRICAO%', site.descricao)
   .replace('<!--APP-->', render())
-  .replace('<!--JSONLD-->', `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`)
+  .replaceAll('%TITULO%', site.titulo)
+  .replace('<!--JSONLD-->', `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script><script type="application/ld+json">${JSON.stringify(faqLd)}</script>`)
   .replace('<!--ROBOTS-->', site.rascunho ? '<meta name="robots" content="noindex, nofollow" />' : '')
 // CSS inline (≈9 KB gzip): elimina uma ida e volta que bloqueia a renderização (LCP)
 const linkCss = html.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/)

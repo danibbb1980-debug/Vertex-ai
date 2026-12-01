@@ -27,10 +27,10 @@ export function Rodape() {
             </ul>
           </div>
           <div>
-            <h2 className="rotulo">Onde</h2>
+            <h2 className="rotulo">Atendimento</h2>
             <ul>
-              <li>{contato.cidade} e região</li>
-              <li>Atendimento por mensagem</li>
+              <li>{contato.atendimento}</li>
+              <li className="rodape__sede">{contato.sede}</li>
             </ul>
           </div>
         </Reveal>

@@ -12,6 +12,8 @@ import { ProcessoPilha } from './components/ProcessoPilha'
 import { SeletorDispositivo } from './components/SeletorDispositivo'
 import { Servicos } from './components/Servicos'
 import { Metodo } from './components/Metodo'
+import { Oferta } from './components/Oferta'
+import { Faq } from './components/Faq'
 import { CardCTA } from './components/CardCTA'
 import { Sobre } from './components/Sobre'
 import { Rodape } from './components/Rodape'
@@ -52,6 +54,8 @@ export function App() {
             <SeletorDispositivo />
             <Servicos />
             <Metodo />
+            <Oferta />
+            <Faq />
             <CardCTA />
             <Sobre />
           </main>

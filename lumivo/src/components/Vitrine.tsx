@@ -14,6 +14,7 @@ export function Vitrine() {
         <Reveal>
           <h2 id="tecnologia-titulo" className="titulo-secao">{tecnologia.titulo}</h2>
         </Reveal>
+        {tecnologia.texto && <p className="texto-corpo vitrine__texto">{tecnologia.texto}</p>}
         <div className="notebook-cena">
           <m.figure
             className="notebook"

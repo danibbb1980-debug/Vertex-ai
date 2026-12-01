@@ -22,7 +22,6 @@ export function CardCTA() {
           <m.h2 id="cta-titulo" className="cta__titulo" style={{ y: tituloY }}>{cta.titulo}</m.h2>
           <m.div className="cta__resto" style={{ '--o': secundario } as never}>
             <p>{cta.texto}</p>
-            {config.mostrarPreco && <p className="rotulo">{config.preco}</p>}
             <button className="botao botao--primario botao--largo" onClick={(e) => abrirQuiz(e.currentTarget)}>
               {cta.botao}
               <Seta className="botao__seta" />
