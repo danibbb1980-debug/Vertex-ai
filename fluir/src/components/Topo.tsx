@@ -14,7 +14,7 @@ const links = [
 export function Marca({ tamanho = 'sm' }: { tamanho?: 'sm' | 'md' }) {
   return (
     <span className="flex flex-col leading-none">
-      <span className={`font-script text-ouro ${tamanho === 'sm' ? 'text-[2.1rem]' : 'text-[2.75rem]'}`} style={{ lineHeight: 1 }}>Fluir</span>
+      <span className={`font-script text-ouro ${tamanho === 'sm' ? 'text-[2.1rem]' : 'text-[2.75rem]'}`} style={{ lineHeight: 1 }}>Fluir</span>{' '}
       <span className="mt-0.5 font-display text-[.68rem] uppercase tracking-[.24em] text-agua">Pilates e Fisioterapia</span>
     </span>
   )
@@ -41,7 +41,7 @@ export function Cabecalho() {
   return (
     <header className="escuro sticky top-0 z-40 border-b border-white/10 bg-carvao text-marfim">
       <div className="mx-auto flex h-[4.5rem] max-w-[78rem] items-center justify-between gap-6 px-4 sm:px-6">
-        <a href="#inicio" className="-my-1 rounded-sm py-1" aria-label="Fluir Pilates e Fisioterapia, voltar ao início">
+        <a href="#inicio" className="-my-1 rounded-sm py-1">
           <Marca />
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
