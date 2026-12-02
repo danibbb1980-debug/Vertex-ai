@@ -10,7 +10,7 @@ const ok = (c, m) => console.log(`${c ? 'OK  ' : 'FALHA'} ${m}`)
 
 const FBEVENTS_SIMULADO = `(function(){var f=window.fbq,id=null;
 function enviar(ev,dados){var q=new URLSearchParams({id:id,ev:ev});if(dados)for(var k in dados)q.set('cd['+k+']',dados[k]);new Image().src='https://www.facebook.com/tr/?'+q}
-f.callMethod=function(){var a=[].slice.call(arguments);if(a[0]==='init')id=a[1];else if(a[0]==='track')enviar(a[1],a[2])};
+f.callMethod=function(){var a=[].slice.call(arguments);if(a[0]==='init')id=a[1];else if(a[0]==='track'||a[0]==='trackCustom')enviar(a[1],a[2])};
 var fila=f.queue;f.queue=[];fila.forEach(function(a){f.callMethod.apply(null,a)})})();`
 
 ;(async () => {
@@ -52,6 +52,19 @@ var fila=f.queue;f.queue=[];fila.forEach(function(a){f.callMethod.apply(null,a)}
   ok(conta('PageView') === 1, `PageView uma vez por página (${conta('PageView')})`)
   ok(meta.filter((u) => u.includes('fbevents.js')).length === 1, 'fbevents.js carregado uma vez')
   ok(await p.evaluate(() => sessionStorage.getItem('lumivo_utm') === JSON.stringify({ utm_source: 'meta', utm_medium: 'cpc', utm_campaign: 'site', utm_content: 'teste1' })), 'UTMs guardados na sessão')
+
+  // CliqueRascunho: botão do hero e do cartão final, uma vez por clique
+  for (const [sel, local] of [['.hero__acoes .botao', 'hero'], ['#contato .botao--primario', 'cta']]) {
+    const antes = conta('CliqueRascunho')
+    await p.click(sel); await p.waitForTimeout(1300)
+    const ult = eventos.filter((e) => e.ev === 'CliqueRascunho').at(-1)
+    ok(conta('CliqueRascunho') === antes + 1 && ult.params['cd[content_name]'] === local && !!(await p.$('.quiz')), `CliqueRascunho uma vez (${local}) e o formulário abriu`)
+    await p.click('.quiz__fechar'); await p.waitForTimeout(500)
+  }
+  await p.click('.hamburguer'); await p.waitForTimeout(900)
+  await p.click('.menu .botao--primario'); await p.waitForTimeout(1300)
+  ok(eventos.at(-1).ev === 'CliqueRascunho' && eventos.at(-1).params['cd[content_name]'] === 'menu', 'CliqueRascunho pelo menu (menu)')
+  await p.click('.quiz__fechar'); await p.waitForTimeout(500)
 
   // Contact: link do rodapé e link do cartão final, em nova aba
   for (const [sel, local] of [['footer a[href*="wa.me"]', 'rodape'], ['#contato a[href*="wa.me"]', 'cta']]) {
@@ -99,6 +112,9 @@ var fila=f.queue;f.queue=[];fila.forEach(function(a){f.callMethod.apply(null,a)}
   // Nenhum dado pessoal nos eventos
   const tudo = JSON.stringify(eventos.map((e) => e.params))
   ok(!/Maria|Souza|Cl%C3%ADnica|Clínica|Bella|99999|3599|clinicabella|@|gmail|lumivoweb\.com/i.test(tudo), 'nenhum nome, telefone, e-mail ou texto do formulário nos eventos')
+  const tipos = [...new Set(eventos.map((e) => e.ev))].sort().join(',')
+  ok(tipos === 'CliqueRascunho,Contact,Lead,PageView', `só os 4 eventos previstos (${tipos})`)
+  ok(conta('CliqueRascunho') === 5, `CliqueRascunho = cliques no botão (5): ${conta('CliqueRascunho')}`)
   console.log('eventos:', eventos.map((e) => e.ev + (e.params['cd[content_name]'] ? `(${e.params['cd[content_name]']})` : '')).join(', '))
   console.log('ids do pixel:', [...new Set(eventos.map((e) => e.params.id))].join(', '))
   console.log('parâmetros enviados:', [...new Set(eventos.flatMap((e) => Object.keys(e.params)))].join(', '))

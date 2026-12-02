@@ -110,7 +110,7 @@ export function Header() {
                 onClick={(e) => {
                   setAberto(false)
                   travarRolagem(false)
-                  abrirQuiz(e.currentTarget.ownerDocument.querySelector<HTMLElement>('.hamburguer'))
+                  abrirQuiz(e.currentTarget.ownerDocument.querySelector<HTMLElement>('.hamburguer'), 'menu')
                 }}
               >
                 {config.hero.ctaPrincipal}

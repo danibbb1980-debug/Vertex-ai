@@ -129,3 +129,8 @@ A rede deste ambiente não alcança a Meta. Nos testes, fbevents.js foi substitu
 **Lighthouse mobile com o ID real:** Performance 96–98, Acessibilidade 100, SEO 100, Boas práticas 96. Os 4 pontos de boas práticas vêm só do erro "Failed to load fbevents.js" (bloqueio de rede deste ambiente). Em produção o script carrega. LCP 2,1 s, CLS 0.
 
 **Observação:** o site não tem botão flutuante nem barra fixa de WhatsApp, e no hero/topo o botão abre o formulário. Hoje os links do WhatsApp são o cartão final (cta), o rodapé e "Abrir no WhatsApp" na tela de agradecimento (formulario). O botão "Enviar pelo WhatsApp" do formulário conta como `Lead`, não como `Contact`.
+
+### CliqueRascunho (02/12/2026)
+Evento personalizado `fbq('trackCustom', 'CliqueRascunho', {content_name})`, disparado no clique em "Quero ver meu rascunho".
+- Uma vez por clique no hero, no cartão final (cta), no menu e no topo (desktop, 1440 px), e o formulário abre.
+- Num teste com 5 cliques no botão, saíram 5 eventos. Só os 4 eventos previstos (PageView, CliqueRascunho, Contact, Lead), todos com o ID real e sem dados pessoais.

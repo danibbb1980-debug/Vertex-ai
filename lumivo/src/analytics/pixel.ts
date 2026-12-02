@@ -3,7 +3,8 @@
  * - Só carrega se META_PIXEL_ID (src/config.ts) estiver preenchido.
  * - fbevents.js entra depois do load, quando o navegador está ocioso (não bloqueia a renderização).
  * - autoConfig desligado: sem detecção automática de botões/formulários nem correspondência avançada automática.
- * - Eventos: PageView, Contact (clique em link do WhatsApp) e Lead (formulário gravado com sucesso). Nada pessoal.
+ * - Eventos: PageView, Contact (clique em link do WhatsApp), CliqueRascunho (personalizado: botão
+ *   "Quero ver meu rascunho") e Lead (formulário gravado com sucesso). Nada pessoal.
  */
 import { META_PIXEL_ID } from '../config'
 
@@ -47,7 +48,7 @@ function carregarScript() {
 const WHATSAPP = /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i
 
 /** Local do clique, sem dado pessoal: hero, header, menu, cta, formulario, rodape. */
-function localDoClique(el: Element) {
+export function localDoClique(el: Element) {
   const marcado = el.closest<HTMLElement>('[data-local]')
   if (marcado?.dataset.local) return marcado.dataset.local
   if (el.closest('.quiz')) return 'formulario'
@@ -83,6 +84,12 @@ export function iniciarPixel() {
   }
   if (document.readyState === 'complete') depoisDoLoad()
   else window.addEventListener('load', depoisDoLoad, { once: true })
+}
+
+/** Evento personalizado (trackCustom) com o local do botão, sem dados pessoais. */
+export function rastrearClique(evento: 'CliqueRascunho', local: string) {
+  if (!ativo() || !window.fbq) return
+  window.fbq('trackCustom', evento, { content_name: local })
 }
 
 export function rastrear(evento: 'Contact' | 'Lead', params?: { content_name: string }) {

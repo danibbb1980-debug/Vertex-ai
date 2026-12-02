@@ -48,6 +48,7 @@ Proteções do endpoint: só aceita POST JSON de lumivoweb.com.br (CORS restrito
   - `PageView`: uma vez por carga.
   - `Contact`: clique em link `wa.me`/`api.whatsapp.com`, por um listener delegado, com `content_name` = cta, rodape, formulario, header, menu ou hero.
   - `Lead`: só quando o `/api/lead` confirma o envio do formulário.
+  - `CliqueRascunho` (personalizado, `trackCustom`): clique em qualquer botão "Quero ver meu rascunho", disparado em `App.tsx` ao abrir o formulário, com `content_name` = hero, header, menu ou cta.
 - **UTMs:** `utm_*` da URL ficam no `sessionStorage` e vão ao `/api/lead`. No D1 ficam nas colunas `utm_source`, `utm_medium`, `utm_campaign` e `utm_content` (migração `0002_utm.sql`, primeiro toque). Não entram na mensagem do WhatsApp.
 - **Teste:** `node scripts/qa-pixel.cjs vazio|teste` com o `dev:worker` rodando. Antes de rodar, troque o ID para vazio (modo `vazio`) ou para um ID de teste (modo `teste`) e refaça o build.
 - **No Gerenciador de Eventos da Meta:** deixe a "Correspondência avançada automática" desligada também lá.

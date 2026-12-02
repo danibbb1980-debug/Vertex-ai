@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { QuizContexto } from './quizContexto'
 import { useLenis } from './motion/useLenis'
+import { localDoClique, rastrearClique } from './analytics/pixel'
 import { config } from './config'
 import { Header } from './components/Header'
 import { ProgressoLeitura } from './components/ProgressoLeitura'
@@ -26,7 +27,9 @@ export function App() {
   const [quizAberto, setQuizAberto] = useState(false)
   const gatilho = useRef<HTMLElement | null>(null)
 
-  const abrirQuiz = useCallback((el: HTMLElement | null) => {
+  const abrirQuiz = useCallback((el: HTMLElement | null, origem?: string) => {
+    // todo botão "Quero ver meu rascunho" passa por aqui: um CliqueRascunho por clique
+    rastrearClique('CliqueRascunho', origem ?? (el ? localDoClique(el) : 'pagina'))
     gatilho.current = el
     setQuizAberto(true)
   }, [])
