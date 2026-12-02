@@ -65,3 +65,9 @@ Testei Bricolage Grotesque, Instrument Sans, Onest e Geist no título real ("Vej
 - **WhatsApp:** no celular abre na mesma aba (`location.href` para wa.me), sem aba em branco, com o estado "Abrindo o WhatsApp...". No desktop continua abrindo em aba nova.
 - **Leads:** Worker `lumivo` (mesmo nome do que já está publicado) com assets + `/api/lead` gravando no D1 `lumivo-leads`, que foi criado pelo conector Cloudflare em 01/12. Pages Functions não foram usadas porque o site publicado é um Worker, não um projeto Pages.
 - **Seção Sobre:** saiu "em Poços de Caldas"; o texto agora diz "profissionais de saúde e negócios locais de todo o Brasil".
+
+## Pixel da Meta (02/12/2026)
+- O ID fica numa constante só (`META_PIXEL_ID`, em `config.ts`). O snippet oficial foi reescrito como módulo (`analytics/pixel.ts`), sem `<noscript>`.
+- O script entra após o `load` + `requestIdleCallback`, para não competir com o LCP.
+- O "Enviar pelo WhatsApp" do formulário gera só `Lead`, e só depois do 2xx do `/api/lead`, para não contar o mesmo envio duas vezes (`Contact` + `Lead`). No celular o WhatsApp abre na hora; o `Lead` sai quando a resposta chega, desde que a página ainda esteja aberta.
+- Migração `0002_utm.sql` aplicada no D1 remoto pelo conector, com registro em `d1_migrations`, para que `wrangler d1 migrations apply` não tente repeti-la.

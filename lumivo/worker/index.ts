@@ -22,7 +22,7 @@ const ehWorkersDev = (o: string) => /^https:\/\/lumivo\.[a-z0-9-]+\.workers\.dev
 const ESTAGIOS = ['contato', 'area', 'tem_site', 'enviado'] as const
 type Estagio = (typeof ESTAGIOS)[number]
 
-const MAX_CORPO = 4096
+const MAX_CORPO = 5120
 const LIMITE_NOVOS = 5 // leads novos por IP
 const JANELA_MIN = 10 // em minutos
 
@@ -37,6 +37,10 @@ interface Lead {
   maps: string | null
   area: string | null
   temSite: string | null
+  utmSource: string | null
+  utmMedium: string | null
+  utmCampaign: string | null
+  utmContent: string | null
 }
 
 function texto(v: unknown, max: number, obrigatorio: boolean): string | null | undefined {
@@ -70,6 +74,9 @@ function validar(b: Record<string, unknown>): Lead | string {
   if (area === undefined) return 'area'
   const temSite = texto(b.temSite, 60, false)
   if (temSite === undefined) return 'temSite'
+  const utm = (k: string) => texto(b[k], 100, false)
+  const [utmSource, utmMedium, utmCampaign, utmContent] = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(utm)
+  if ([utmSource, utmMedium, utmCampaign, utmContent].includes(undefined)) return 'utm'
   return {
     id,
     estagio,
@@ -81,6 +88,10 @@ function validar(b: Record<string, unknown>): Lead | string {
     maps,
     area,
     temSite,
+    utmSource: utmSource ?? null,
+    utmMedium: utmMedium ?? null,
+    utmCampaign: utmCampaign ?? null,
+    utmContent: utmContent ?? null,
   }
 }
 
@@ -141,10 +152,12 @@ async function lead(req: Request, env: Env): Promise<Response> {
     const r = await env.DB.prepare('SELECT COUNT(*) AS n FROM leads WHERE ip_hash = ? AND criado_em > ?').bind(ipHash, desde).first<{ n: number }>()
     if ((r?.n ?? 0) >= LIMITE_NOVOS) return resposta(429, permitida, { erro: 'limite' })
     await env.DB.prepare(
-      `INSERT INTO leads (id, nome, negocio, whatsapp, instagram, cidade, maps, area, tem_site, estagio, ip_hash, criado_em, atualizado_em)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO leads (id, nome, negocio, whatsapp, instagram, cidade, maps, area, tem_site, estagio, ip_hash, criado_em, atualizado_em,
+         utm_source, utm_medium, utm_campaign, utm_content)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-      .bind(l.id, l.nome, l.negocio, l.whatsapp, l.instagram, l.cidade, l.maps, l.area, l.temSite, l.estagio, ipHash, agora, agora)
+      .bind(l.id, l.nome, l.negocio, l.whatsapp, l.instagram, l.cidade, l.maps, l.area, l.temSite, l.estagio, ipHash, agora, agora,
+        l.utmSource, l.utmMedium, l.utmCampaign, l.utmContent)
       .run()
     return resposta(201, permitida, { ok: true })
   }
@@ -153,9 +166,12 @@ async function lead(req: Request, env: Env): Promise<Response> {
   const estagio = ESTAGIOS.indexOf(l.estagio) > ESTAGIOS.indexOf(existe.estagio) ? l.estagio : existe.estagio
   await env.DB.prepare(
     `UPDATE leads SET nome = ?, negocio = ?, whatsapp = ?, instagram = ?, cidade = ?, maps = ?,
-       area = COALESCE(?, area), tem_site = COALESCE(?, tem_site), estagio = ?, atualizado_em = ? WHERE id = ?`,
+       area = COALESCE(?, area), tem_site = COALESCE(?, tem_site), estagio = ?, atualizado_em = ?,
+       utm_source = COALESCE(utm_source, ?), utm_medium = COALESCE(utm_medium, ?),
+       utm_campaign = COALESCE(utm_campaign, ?), utm_content = COALESCE(utm_content, ?) WHERE id = ?`,
   )
-    .bind(l.nome, l.negocio, l.whatsapp, l.instagram, l.cidade, l.maps, l.area, l.temSite, estagio, agora, l.id)
+    .bind(l.nome, l.negocio, l.whatsapp, l.instagram, l.cidade, l.maps, l.area, l.temSite, estagio, agora,
+      l.utmSource, l.utmMedium, l.utmCampaign, l.utmContent, l.id)
     .run()
   return resposta(200, permitida, { ok: true })
 }

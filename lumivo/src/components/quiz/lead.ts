@@ -1,4 +1,5 @@
 import { areaFinal, normalizarInstagram, soDigitos, type Respostas } from './mensagem'
+import { lerUtms } from '../../analytics/utm'
 
 export type Estagio = 'contato' | 'area' | 'tem_site' | 'enviado'
 
@@ -15,7 +16,7 @@ export function novoIdLead() {
  * Grava/atualiza o lead em /api/lead (Worker + D1). Só é chamado depois que a pessoa
  * tocou em Continuar na etapa do WhatsApp. Falha em silêncio: o WhatsApp continua sendo o canal.
  */
-export function registrarLead(id: string, estagio: Estagio, r: Respostas, honeypot: string) {
+export function registrarLead(id: string, estagio: Estagio, r: Respostas, honeypot: string): Promise<boolean> {
   const corpo = {
     id,
     estagio,
@@ -28,15 +29,19 @@ export function registrarLead(id: string, estagio: Estagio, r: Respostas, honeyp
     area: r.area ? areaFinal(r) : null,
     temSite: r.temSite || null,
     site: honeypot,
+    ...lerUtms(),
   }
+  /** true só quando o servidor confirmou a gravação (2xx). */
   try {
-    fetch('/api/lead', {
+    return fetch('/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(corpo),
       keepalive: true,
-    }).catch(() => {})
+    })
+      .then((res) => res.ok)
+      .catch(() => false)
   } catch {
-    /* sem rede: segue o fluxo */
+    return Promise.resolve(false)
   }
 }

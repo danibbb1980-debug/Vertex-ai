@@ -19,6 +19,7 @@ import {
   type Respostas,
 } from './mensagem'
 import { novoIdLead, registrarLead } from './lead'
+import { rastrear } from '../../analytics/pixel'
 
 const TOTAL = 4
 const RESUMO = 4
@@ -220,7 +221,10 @@ export default function Quiz({ onFechar }: { onFechar: () => void }) {
 
   const enviar = () => {
     if (abrindo) return
-    registrarLead(leadId.current, 'enviado', r, honeypot)
+    // Lead no Pixel só depois que o servidor confirmou a gravação (sem dados pessoais)
+    registrarLead(leadId.current, 'enviado', r, honeypot).then((ok) => {
+      if (ok) rastrear('Lead')
+    })
     const url = linkWhatsapp(r)
     if (window.matchMedia('(pointer: coarse)').matches) {
       // celular: navega na mesma aba (sem abrir aba em branco) e o sistema passa para o app

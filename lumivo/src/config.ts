@@ -14,6 +14,12 @@ export interface Projeto {
   destaque: boolean
 }
 
+/**
+ * ID do Pixel da Meta (só números, ex.: '123456789012345').
+ * Vazio = o Pixel não carrega e nenhum evento é enviado.
+ */
+export const META_PIXEL_ID = '1857319625397839'
+
 export const config = {
   site: {
     url: 'https://lumivoweb.com.br',

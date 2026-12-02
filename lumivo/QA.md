@@ -110,3 +110,22 @@ Sem queda em relação à versão de 25/11. JS inicial: 117 KB gzip.
 - Navegador interno do Instagram num iPhone real: o popup de salvar informações e o teclado de verdade.
 - Abertura real do app do WhatsApp.
 - Deploy e o endpoint em produção: este ambiente não consegue publicar (ver README, seção Deploy).
+
+
+## Pixel da Meta (02/12/2026)
+A rede deste ambiente não alcança a Meta. Nos testes, fbevents.js foi substituído por um simulado que transmite cada evento como GET em `facebook.com/tr`, para contar eventos e ler parâmetros (`scripts/qa-pixel.cjs`).
+
+- **ID vazio:** 0 requisições à Meta, `fbq` inexistente, console limpo.
+- **ID de teste `000000000000000`** (e de novo com o ID real `1857319625397839`):
+  - `PageView` 1 vez.
+  - `Contact` 1 vez por clique (rodape e cta), com o WhatsApp abrindo em nova aba.
+  - Clique não repete o `PageView`.
+  - `/api/lead` com erro 500: nenhum `Lead`. Com o servidor ok: 1 `Lead`, depois da resposta.
+  - Parâmetros enviados: só `id`, `ev` e `cd[content_name]`. Nenhum nome, telefone, e-mail ou texto do formulário.
+  - UTMs guardados na sessão, enviados ao `/api/lead`, gravados no D1, e fora da mensagem do WhatsApp.
+- **390 px:** altura da página igual (12273 px), sem rolagem horizontal.
+- **Busca por "pixel" e "fbq":** carga só em `src/analytics/pixel.ts`, chamada por `main.tsx`; o ID só em `src/config.ts`. Nenhum "000000000000000" no build.
+
+**Lighthouse mobile com o ID real:** Performance 96–98, Acessibilidade 100, SEO 100, Boas práticas 96. Os 4 pontos de boas práticas vêm só do erro "Failed to load fbevents.js" (bloqueio de rede deste ambiente). Em produção o script carrega. LCP 2,1 s, CLS 0.
+
+**Observação:** o site não tem botão flutuante nem barra fixa de WhatsApp, e no hero/topo o botão abre o formulário. Hoje os links do WhatsApp são o cartão final (cta), o rodapé e "Abrir no WhatsApp" na tela de agradecimento (formulario). O botão "Enviar pelo WhatsApp" do formulário conta como `Lead`, não como `Contact`.
