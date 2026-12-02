@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  background: #F4F8F3; color: #22302F;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 17px; line-height: 1.65;
+  font-feature-settings: 'kern', 'liga', 'calt';
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3, .font-display { font-family: Outfit, system-ui, sans-serif; font-feature-settings: 'kern', 'liga', 'ss01'; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+:focus-visible { outline: 2px solid #1B5468; outline-offset: 3px; border-radius: 6px; }
+.on-dark :focus-visible { outline-color: #8CC63F; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 44px; z-index: 100; background: #fff; padding: 12px 16px; border-radius: 10px; }

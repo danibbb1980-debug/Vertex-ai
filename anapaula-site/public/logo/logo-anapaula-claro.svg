@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220">
+  <rect width="640" height="220" fill="#F4F8F3"/>
+  <g transform="translate(40 40)"><circle cx="70" cy="70" r="66" fill="#1B5468"/><path d="M28.6 63.4c6.6 37.4 76.2 37.4 82.8 0" fill="none" stroke="#8CC63F" stroke-width="11" stroke-linecap="round"/><circle cx="70" cy="63.4" r="14.3" fill="#8CC63F"/></g>
+  <text x="212" y="118" font-family="Outfit, 'Hanken Grotesk', sans-serif" font-weight="300" font-size="76" letter-spacing="-1.5" fill="#1B5468">Ana Paula</text>
+  <text x="216" y="162" font-family="Outfit, sans-serif" font-weight="400" font-size="22" letter-spacing="8.5" fill="#8CC63F">FISIOTERAPEUTA</text>
+</svg>
