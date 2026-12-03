@@ -4,7 +4,8 @@
  * - fbevents.js entra depois do load, quando o navegador está ocioso (não bloqueia a renderização).
  * - autoConfig desligado: sem detecção automática de botões/formulários nem correspondência avançada automática.
  * - Eventos: PageView, Contact (clique em link do WhatsApp), CliqueRascunho (personalizado: botão
- *   "Quero ver meu rascunho") e Lead (formulário gravado com sucesso). Nada pessoal.
+ *   "Quero ver meu rascunho"), VerProjeto (personalizado: abrir um projeto em /projetos/, com o id)
+ *   e Lead (formulário gravado com sucesso). Nada pessoal.
  */
 import { META_PIXEL_ID } from '../config'
 
@@ -87,7 +88,7 @@ export function iniciarPixel() {
 }
 
 /** Evento personalizado (trackCustom) com o local do botão, sem dados pessoais. */
-export function rastrearClique(evento: 'CliqueRascunho', local: string) {
+export function rastrearClique(evento: 'CliqueRascunho' | 'VerProjeto', local: string) {
   if (!ativo() || !window.fbq) return
   window.fbq('trackCustom', evento, { content_name: local })
 }

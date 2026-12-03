@@ -134,3 +134,29 @@ A rede deste ambiente não alcança a Meta. Nos testes, fbevents.js foi substitu
 Evento personalizado `fbq('trackCustom', 'CliqueRascunho', {content_name})`, disparado no clique em "Quero ver meu rascunho".
 - Uma vez por clique no hero, no cartão final (cta), no menu e no topo (desktop, 1440 px), e o formulário abre.
 - Num teste com 5 cliques no botão, saíram 5 eventos. Só os 4 eventos previstos (PageView, CliqueRascunho, Contact, Lead), todos com o ID real e sem dados pessoais.
+
+## Página /projetos/ (03/12/2026): `scripts/qa-projetos.cjs`
+Tudo OK em 390 px:
+- Nenhum iframe nem pedido aos sites antes do toque.
+- Contador com o total real (7).
+- Navegação: seta, swipe e teclado (← →), com o anúncio "Projeto 2 de 7" e CLS 0 ao trocar.
+- Enter em "Toque pra ver" abre a folha.
+- "Abrindo o site" com a linha de progresso até o `load`.
+- Atributos do iframe: `lazy`, `no-referrer`, `sandbox` e `title`.
+- Rolagem do fundo travada.
+- Ecomorada: o seletor INÍCIO | KIT GARNET troca o iframe e a barra.
+- ESC e X fecham, removem o iframe e devolvem o foco.
+- Diego Silva sem iframe, com "Abrir site" em nova aba.
+- `VerProjeto` 1 vez por abertura (só id, ev, content_name). `PageView` 1 vez.
+
+Também testado:
+- 768 e 1440 px sem rolagem horizontal; no desktop a folha tem celular de 390 px com os dados ao lado.
+- Movimento reduzido: sem rotação 3D e seta parada.
+
+**Lighthouse mobile /projetos/:** Performance 95–96, Acessibilidade 100, SEO 100, CLS 0, TBT 0. Boas práticas 96 só pelo bloqueio de rede do fbevents.js neste ambiente. **Home:** 98 / 100 / 96 / 100, sem queda.
+
+**Defeitos achados e corrigidos:**
+1. O iframe entrava no DOM antes do `src` e o `load` do about:blank escondia o "Abrindo o site".
+2. A captura do ponteiro no swipe desviava o `click` da carta para o contêiner, e o toque não abria a folha.
+3. Endereço longo cortado na barra (agora com reticências).
+4. No desktop de 900 px de altura, a carta passava da primeira tela (agora limitada pela altura da janela).

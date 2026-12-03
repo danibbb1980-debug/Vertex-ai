@@ -14,7 +14,7 @@ await build({
   build: { ssr: 'src/entry-server.tsx', outDir: ssrOut, emptyOutDir: true },
 })
 
-const { render, config } = await import(path.join(ssrOut, 'entry-server.js'))
+const { render, config, renderProjetos } = await import(path.join(ssrOut, 'entry-server.js'))
 const { site, contato, marca, oferta, faq } = config
 
 const jsonLd = {
@@ -72,6 +72,17 @@ if (linkCss) {
 }
 await fs.writeFile(path.join(dist, 'index.html'), html)
 
+// /projetos/: HTML pronto no build (sem salto ao carregar) + CSS inline
+const robotsMeta = site.rascunho ? '<meta name="robots" content="noindex, nofollow" />' : ''
+let pj = await fs.readFile(path.join(dist, 'projetos', 'index.html'), 'utf8')
+pj = pj.replace('<!--PROJETOS-->', renderProjetos()).replace('</title>', '</title>' + robotsMeta)
+const cssPj = pj.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/)
+if (cssPj) {
+  const css = await fs.readFile(path.join(dist, cssPj[1]), 'utf8')
+  pj = pj.replace(cssPj[0], () => `<style>${css}</style>`)
+}
+await fs.writeFile(path.join(dist, 'projetos', 'index.html'), pj)
+
 // robots.txt e sitemap
 const robots = site.rascunho
   ? 'User-agent: *\nDisallow: /\n'
@@ -81,6 +92,7 @@ const hoje = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${site.url}/</loc><lastmod>${hoje}</lastmod></url>
+  <url><loc>${site.url}/projetos/</loc><lastmod>${hoje}</lastmod></url>
   <url><loc>${site.url}/privacidade/</loc><lastmod>${hoje}</lastmod></url>
 </urlset>
 `

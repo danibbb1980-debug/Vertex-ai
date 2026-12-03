@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import { QuizContexto } from './quizContexto'
 import { useLenis } from './motion/useLenis'
@@ -16,6 +16,7 @@ import { Metodo } from './components/Metodo'
 import { Oferta } from './components/Oferta'
 import { Faq } from './components/Faq'
 import { CardCTA } from './components/CardCTA'
+import { FaixaProjetos } from './components/FaixaProjetos'
 import { Sobre } from './components/Sobre'
 import { Rodape } from './components/Rodape'
 
@@ -33,6 +34,18 @@ export function App() {
     gatilho.current = el
     setQuizAberto(true)
   }, [])
+
+  // /#rascunho (ex.: botão "Peça um rascunho" em /projetos/) abre o mesmo formulário da home
+  useEffect(() => {
+    const verificar = () => {
+      if (window.location.hash !== '#rascunho') return
+      history.replaceState(null, '', window.location.pathname + window.location.search)
+      abrirQuiz(null, 'projetos')
+    }
+    verificar()
+    window.addEventListener('hashchange', verificar)
+    return () => window.removeEventListener('hashchange', verificar)
+  }, [abrirQuiz])
 
   const fecharQuiz = useCallback(() => {
     setQuizAberto(false)
@@ -59,6 +72,7 @@ export function App() {
             <Metodo />
             <Oferta />
             <Faq />
+            <FaixaProjetos />
             <CardCTA />
             <Sobre />
           </main>

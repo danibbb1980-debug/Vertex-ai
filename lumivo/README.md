@@ -41,6 +41,20 @@ Também dá para ver pelo painel: Cloudflare → Storage & Databases → D1 → 
 
 Proteções do endpoint: só aceita POST JSON de lumivoweb.com.br (CORS restrito), corpo de até 4 KB, validação de cada campo, honeypot e até 5 leads novos por IP a cada 10 minutos (guarda só um hash diário do IP). Sem cookies.
 
+## Página /projetos/ (portfólio)
+- **Dados:** `src/projects.ts` é o único lugar para editar (id, nome, descrição, etiquetas, páginas, capa, `abreEmIframe`).
+- **Prévia:** `public/projetos/<id>.webp` (780 x 1114 px, topo do site em 390 px, até ~90 KB).
+- **Adicionar um projeto:** inclua o objeto no fim da lista em `projects.ts`, salve a prévia e rode `npm run build`. O contador "01 / N" e as cartas se ajustam sozinhos.
+- **Remover:** apague o objeto e a imagem.
+- **Código:**
+  - HTML gerado no build: `src/projetos/markup.ts`.
+  - Comportamento sem React: `src/projetos/main.ts`.
+  - Estilo: `src/projetos/projetos.css`, com os mesmos tokens da home em `src/styles/tokens.css`.
+- **iframe:** só é criado ao tocar em "Toque pra ver" e é removido ao fechar.
+- **Sites que bloqueiam iframe** (testado em 03/12/2026): `diegosilvaadvocacia.adv.br` envia `X-Frame-Options: DENY`. Por isso tem `abreEmIframe: false` e mostra "Abrir site" desde o início. Os outros 6 sites (e a página Kit Garnet) abrem no iframe.
+- **Antes de publicar, confirme por escrito que os responsáveis por cada projeto autorizaram a exibição na página.**
+- **Teste:** `node scripts/qa-projetos.cjs <pasta>` com o `dev:worker` rodando.
+
 ## Pixel da Meta
 - **ID:** constante `META_PIXEL_ID` em `src/config.ts` (hoje `1857319625397839`). Vazia = o Pixel não carrega.
 - **Único ponto de carga:** `src/analytics/pixel.ts`. Carrega fbevents.js depois do load, quando o navegador está ocioso, com `autoConfig` desligado e sem `<noscript>`.
@@ -48,6 +62,7 @@ Proteções do endpoint: só aceita POST JSON de lumivoweb.com.br (CORS restrito
   - `PageView`: uma vez por carga.
   - `Contact`: clique em link `wa.me`/`api.whatsapp.com`, por um listener delegado, com `content_name` = cta, rodape, formulario, header, menu ou hero.
   - `Lead`: só quando o `/api/lead` confirma o envio do formulário.
+  - `VerProjeto` (personalizado): abrir um projeto em /projetos/, com `content_name` = id do projeto.
   - `CliqueRascunho` (personalizado, `trackCustom`): clique em qualquer botão "Quero ver meu rascunho", disparado em `App.tsx` ao abrir o formulário, com `content_name` = hero, header, menu ou cta.
 - **UTMs:** `utm_*` da URL ficam no `sessionStorage` e vão ao `/api/lead`. No D1 ficam nas colunas `utm_source`, `utm_medium`, `utm_campaign` e `utm_content` (migração `0002_utm.sql`, primeiro toque). Não entram na mensagem do WhatsApp.
 - **Teste:** `node scripts/qa-pixel.cjs vazio|teste` com o `dev:worker` rodando. Antes de rodar, troque o ID para vazio (modo `vazio`) ou para um ID de teste (modo `teste`) e refaça o build.

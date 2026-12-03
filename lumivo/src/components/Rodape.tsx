@@ -39,6 +39,8 @@ export function Rodape() {
             {marca.nome} · CNPJ {contato.cnpj}
           </p>
           <p>
+            <a href="/projetos/">Projetos</a>
+            {' · '}
             <a href="/privacidade/">Política de privacidade</a>
           </p>
           <button className="link-secundario" onClick={() => rolarPara(0)}>

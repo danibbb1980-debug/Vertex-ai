@@ -12,6 +12,7 @@ const LINKS = [
   { href: '#servicos', rotulo: 'O que você recebe' },
   { href: '#metodo', rotulo: 'Como funciona' },
   { href: '#investimento', rotulo: 'Quanto custa' },
+  { href: '/projetos/', rotulo: 'Projetos' },
   { href: '#sobre', rotulo: 'Sobre' },
 ]
 
@@ -48,12 +49,21 @@ export function Header() {
     travarRolagem(false)
     rolarPara(href)
   }
+  // âncoras rolam na página; caminhos (ex.: /projetos/) navegam normalmente
+  const aoClicarLink = (e: React.MouseEvent, href: string) => {
+    if (!href.startsWith('#')) return
+    e.preventDefault()
+    irPara(href)
+  }
 
   return (
     <header className={`topo ${rolado ? 'topo--rolado' : ''} ${aberto ? 'topo--aberto' : ''}`}>
       <div className="topo__barra">
         <a href="#topo" className="topo__logo" aria-label={`${config.marca.nome}, voltar ao início`} onClick={(e) => { e.preventDefault(); irPara('#topo') }}>
           <Logo />
+        </a>
+        <a href="/projetos/" className="topo__link">
+          Projetos
         </a>
         <button
           className="botao botao--primario botao--compacto topo__cta"
@@ -96,7 +106,7 @@ export function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 + i * stagger.linhas, duration: dur.media, ease: ease.outExpo }}
                   >
-                    <a href={l.href} onClick={(e) => { e.preventDefault(); irPara(l.href) }}>
+                    <a href={l.href} onClick={(e) => aoClicarLink(e, l.href)}>
                       <span className="menu__num">0{i + 1}</span>
                       {l.rotulo}
                     </a>

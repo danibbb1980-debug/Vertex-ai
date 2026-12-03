@@ -1,0 +1,60 @@
+/* Fontes e tokens da identidade Lumivo. Usado pela home e por /projetos/. */
+/* ---------- Fontes (self-host, subset latin) ---------- */
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/bricolage-grotesque-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bricolage';
+  src: url('/fonts/bricolage-grotesque-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #08070a;
+  --bg-elev: #110f14;
+  --linha: rgba(255, 244, 230, 0.1);
+  --linha-forte: rgba(255, 244, 230, 0.22);
+  --texto: #f6f2ec;
+  --texto-2: rgba(246, 242, 236, 0.68);
+  --texto-3: rgba(246, 242, 236, 0.6);
+  --luz-1: #2a1a0b;
+  --luz-2: #c8873a;
+  --luz-3: #f2c98b;
+  /* ouro do símbolo oficial */
+  --ouro-a: #edcb7d;
+  --ouro-b: #b0842f;
+
+  --fonte: 'Bricolage', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-curta: 0.25s;
+  --t-media: 0.6s;
+
+  --gutter: 20px;
+  --raio: 24px;
+  --raio-p: 14px;
+  --topo-h: 64px;
+  --secao: 112px;
+
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+    --secao: 144px;
+  }
+}

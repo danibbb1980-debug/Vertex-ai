@@ -7,3 +7,4 @@ export function render() {
 }
 
 export { config }
+export { renderProjetos } from './projetos/markup'
