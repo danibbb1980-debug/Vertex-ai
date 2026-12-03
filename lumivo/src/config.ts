@@ -97,7 +97,7 @@ export const config = {
       { numero: '01', titulo: 'Site profissional', texto: 'Completo, rápido e feito para o seu segmento.', ilustracao: 'toggle' },
       { numero: '02', titulo: 'Agendamento pelo WhatsApp', texto: 'Formulário com serviço, dia e horário que abre a conversa já preenchida.', ilustracao: 'switch' },
       { numero: '03', titulo: 'Pronto para o Google', texto: 'SEO técnico básico, sem promessa de posição.', ilustracao: 'caixas' },
-      { numero: '04', titulo: 'Domínio no seu nome', texto: 'Registrado no seu nome. Se cancelar, o site e o domínio são seus.', ilustracao: 'tipografia' },
+      { numero: '04', titulo: 'Domínio no seu nome', texto: 'Você é dono do endereço: ele fica sempre registrado no seu nome.', ilustracao: 'tipografia' },
     ] as { numero: string; titulo: string; texto: string; ilustracao: Ilustracao }[],
   },
   metodo: {
@@ -122,10 +122,10 @@ export const config = {
       { titulo: 'Primeiros 30 dias', texto: 'Ajustes de texto e foto gratuitos.' },
       {
         titulo: 'Mensalidade',
-        texto: 'A partir do 2º mês, R$69 por mês com hospedagem, domínio e ajustes pontuais de texto e foto, sem limite de quantidade. Mudanças maiores, como páginas novas ou redesign, são combinadas à parte.',
+        texto: 'A partir do 2º mês, R$69 por mês para manter o seu site no ar: hospedagem, domínio, suporte direto pelo WhatsApp e ajustes de texto e foto, quantas vezes precisar. Mudanças maiores, como uma página nova, a gente combina à parte. O domínio fica no seu nome.',
       },
     ],
-    dominio: 'O domínio fica registrado no seu nome. Se cancelar, o site e o domínio são seus.',
+    dominio: 'Se um dia quiser cancelar, o site sai do ar da nossa hospedagem e o domínio continua no seu nome. Para levar o site para outra hospedagem, entregamos os arquivos com instruções por uma taxa única de migração de R$150.',
   },
   faq: {
     rotulo: '(07) Perguntas',
@@ -133,18 +133,21 @@ export const config = {
     itens: [
       {
         pergunta: 'Quanto custa?',
-        resposta: 'R$797, em até 6x, com pagamento só depois de aprovar. Depois dos 30 primeiros dias, mensalidade de R$69 com hospedagem, domínio e ajustes de texto e foto.',
+        resposta: 'R$797, em até 6x, com pagamento só depois de aprovar. A partir do 2º mês, R$69 por mês para manter o site no ar, com hospedagem, domínio, suporte direto pelo WhatsApp e ajustes de texto e foto.',
       },
       {
         pergunta: 'O que a mensalidade inclui?',
-        resposta: 'Hospedagem, domínio e ajustes pontuais de texto e foto, sem limite de quantidade. Páginas novas e redesign são combinados à parte.',
+        resposta: 'Manter o seu site no ar: hospedagem, domínio, suporte direto pelo WhatsApp e ajustes de texto e foto, quantas vezes precisar. Mudanças maiores, como uma página nova ou um redesign, a gente combina à parte.',
       },
-      { pergunta: 'O domínio é meu?', resposta: 'Sim, fica registrado no seu nome. Se cancelar, o site e o domínio são seus.' },
+      { pergunta: 'O domínio é meu?', resposta: 'Sim. O domínio fica sempre registrado no seu nome.' },
       {
         pergunta: 'Posso ver antes de pagar?',
         resposta: 'Sim. Fazemos um rascunho personalizado, sem compromisso, e o pagamento só acontece depois da sua aprovação.',
       },
-      { pergunta: 'Posso cancelar?', resposta: 'Sim. Ao cancelar, o site e o domínio ficam com você.' },
+      {
+        pergunta: 'Posso cancelar?',
+        resposta: 'Se um dia quiser cancelar, o site sai do ar da nossa hospedagem. O domínio continua no seu nome, e se você quiser levar o site para outra hospedagem, nós entregamos os arquivos com instruções por uma taxa única de migração de R$150.',
+      },
     ],
   },
   projetos: [] as Projeto[],
