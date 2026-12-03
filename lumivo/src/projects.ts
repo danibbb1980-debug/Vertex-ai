@@ -95,3 +95,19 @@ export const projetos: Projeto[] = [
 ]
 
 export const dominio = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+
+/**
+ * Projeto mostrado na home (seções Tecnologia e "3 telas"). Capturas reais em
+ * public/projetos/<id>-desktop.webp (960x600), -tablet.webp (600x800) e -celular.webp (400x866).
+ * Não use projetos com foto de pessoa, OAB, telefone ou endereço na dobra inicial.
+ */
+export const projetoVitrine = projetos[0]
+
+export const CAPTURAS = {
+  desktop: { largura: 960, altura: 600 },
+  tablet: { largura: 600, altura: 800 },
+  celular: { largura: 400, altura: 866 },
+} as const
+export type Dispositivo = keyof typeof CAPTURAS
+
+export const captura = (id: string, d: Dispositivo) => `/projetos/${id}-${d}.webp`

@@ -160,3 +160,27 @@ Também testado:
 2. A captura do ponteiro no swipe desviava o `click` da carta para o contêiner, e o toque não abria a folha.
 3. Endereço longo cortado na barra (agora com reticências).
 4. No desktop de 900 px de altura, a carta passava da primeira tela (agora limitada pela altura da janela).
+
+## Capturas reais na home (03/12/2026): `scripts/qa-vitrine.cjs`
+- **Projeto:** Tropical Superfoods (sem pessoas, telefones ou endereços na dobra).
+- **Seção A:** notebook com a captura real, legenda "Projeto real: Tropical Superfoods" e "Ver projetos".
+- **Seção B:** Desktop/Tablet/Celular com capturas reais a 1440, 768 e 390 px, rótulo "TROPICAL SUPERFOODS · TABLET" etc., e "Ver ao vivo" em nova aba.
+- **Testado em 390, 768 e 1440 px (41 verificações OK):**
+  - Imagens dentro das molduras, sem rolagem horizontal, CLS 0.
+  - Só a captura do aparelho ativo baixa; tablet e celular só ao escolher (uma vez cada), com pré-carga ao passar o mouse.
+  - Setas do teclado trocam de aparelho.
+  - Movimento reduzido sem morph.
+- **Removido:** a troca automática de aparelho a cada 3 s, que faria o navegador baixar as três imagens sem a pessoa escolher.
+- **Texto:** "A maior parte dos clientes chega pelo celular" virou "Muita gente vai abrir o seu site pelo celular", porque não há fonte para a afirmação.
+
+**Lighthouse mobile da home (3 execuções cada):**
+
+| Medição | Desempenho | LCP | CLS | Peso inicial |
+|---|---|---|---|---|
+| Antes | 98 / 98 / 98 | 2,0–2,1 s | 0 | 201 KB |
+| 1ª versão | 97 / 97 / 97 | 2,3 s | 0 | 265 KB |
+| Final | 98 / 98 / 98 | 2,1 s | 0 | 202 KB |
+
+Na 1ª versão, o Chrome adiantava a captura de 63 KB por estar perto do topo, e ela disputava banda com o início da página. A versão final reduziu a imagem para 42 KB, usou `fetchpriority="low"` e só dá endereço à imagem a 300 px da tela.
+
+**Peso das imagens novas:** 42 + 39 + 32 = 113 KB no total. Só 42 KB baixam sem clique.

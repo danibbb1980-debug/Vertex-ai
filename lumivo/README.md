@@ -55,6 +55,13 @@ Proteções do endpoint: só aceita POST JSON de lumivoweb.com.br (CORS restrito
 - **Antes de publicar, confirme por escrito que os responsáveis por cada projeto autorizaram a exibição na página.**
 - **Teste:** `node scripts/qa-projetos.cjs <pasta>` com o `dev:worker` rodando.
 
+## Capturas reais na home (Tecnologia e "3 telas")
+- **Projeto mostrado:** `projetoVitrine` em `src/projects.ts` (hoje Tropical Superfoods). Não use projetos com foto de pessoa, OAB, telefone ou endereço na dobra.
+- **Imagens:** `public/projetos/<id>-desktop.webp` (960x600, captura a 1440 px), `-tablet.webp` (600x800, a 768 px) e `-celular.webp` (400x866, a 390 px).
+- **Para trocar de projeto:** capture as três, salve com o id e mude `projetoVitrine`.
+- **Carregamento:** a imagem só ganha endereço perto da tela. No seletor, só a do aparelho ativo existe; as outras são pré-carregadas ao passar o mouse, tocar ou focar o botão.
+- **Teste:** `node scripts/qa-vitrine.cjs <pasta>` com o `dev:worker` rodando.
+
 ## Pixel da Meta
 - **ID:** constante `META_PIXEL_ID` em `src/config.ts` (hoje `1857319625397839`). Vazia = o Pixel não carrega.
 - **Único ponto de carga:** `src/analytics/pixel.ts`. Carrega fbevents.js depois do load, quando o navegador está ocioso, com `autoConfig` desligado e sem `<noscript>`.

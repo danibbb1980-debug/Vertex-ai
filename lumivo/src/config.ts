@@ -88,7 +88,7 @@ export const config = {
     titulo: 'telas, uma página',
     numeral: 3,
     texto:
-      'A maior parte dos clientes chega pelo celular. Por isso cada página nasce pensada nas três telas ao mesmo tempo: o layout se reorganiza e o botão do WhatsApp fica sempre ao alcance.',
+      'Muita gente vai abrir o seu site pelo celular. Por isso cada página nasce pensada nas três telas ao mesmo tempo: o layout se reorganiza e o botão do WhatsApp fica sempre ao alcance.',
   },
   servicos: {
     rotulo: '(04) O que está incluído',
