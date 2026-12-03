@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/mulish.woff2") format("woff2-variations");
+}
+/* Fallbacks métricos para reduzir salto de layout enquanto as fontes carregam */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 92%;
+  ascent-override: 98%;
+}
+@font-face {
+  font-family: "Mulish Fallback";
+  src: local("Arial"), local("Helvetica");
+  size-adjust: 102%;
+}
+
+@theme {
+  --color-ink: #1f2a37;
+  --color-ink-soft: #4a5868;
+  --color-deep: #1e3f7a;
+  --color-night: #0f2a4a;
+  --color-azul: #2b5bb1;
+  --color-agua: #17a9b8;
+  --color-verde: #12a28b;
+  --color-paper: #f5f8fa;
+  --color-mist: #e3f3f1;
+  --color-line: #c9d5e0;
+  --color-espuma: #a9dbe1;
+  --color-verde-texto: #0b6f62;
+  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --font-sans: "Mulish", "Mulish Fallback", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-feature-settings: "kern", "liga";
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible { outline-color: #fff; }
+}
+
+@layer components {
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-deep);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-primary { background: var(--color-deep); color: #fff; }
+  .btn-primary:hover { background: var(--color-night); }
+  /* efeito sutil: uma onda clara atravessa o botão no hover */
+  .btn-primary::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .14) 50%, transparent 70%);
+    transform: translateX(-110%);
+    transition: transform .7s ease;
+    z-index: -1;
+  }
+  .btn-primary:hover::after { transform: translateX(110%); }
+  .btn-ghost { color: var(--color-deep); border: 1px solid var(--color-deep); }
+  .btn-ghost:hover { background: var(--color-deep); color: #fff; }
+  .btn-light { background: #fff; color: var(--color-night); }
+  .btn-light:hover { background: var(--color-mist); }
+  .btn-outline-light { color: #fff; border: 1px solid rgb(255 255 255 / .55); }
+  .btn-outline-light:hover { background: rgb(255 255 255 / .1); border-color: #fff; }
+  .link {
+    color: var(--color-azul);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+  .link:hover { color: var(--color-deep); }
+}
+
+/* ---------- Assinatura: a porta aberta ---------- */
+.door-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: door-draw 1.6s cubic-bezier(.65,0,.35,1) .15s forwards;
+}
+.door-half {
+  animation: door-open .9s cubic-bezier(.22,1,.36,1) 1.7s forwards;
+}
+.door-half--r { --dir: 1; }
+.door-half--l { --dir: -1; }
+.door-word {
+  display: block;
+  transform: translateY(108%);
+  animation: rise .95s cubic-bezier(.22,1,.36,1) forwards;
+}
+.door-fade { opacity: 0; animation: fade .8s ease forwards; }
+@keyframes door-draw { to { stroke-dashoffset: 0; } }
+@keyframes door-open { to { transform: translateX(calc(var(--dir) * var(--door-gap, 24px))); } }
+@keyframes rise { to { transform: translateY(0); } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- Mecanismos recorrentes ---------- */
+.reveal-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.reveal-line > span { display: block; transform: translateY(105%); transition: transform .9s cubic-bezier(.22,1,.36,1); }
+.is-in .reveal-line > span { transform: none; }
+.wave-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1) .35s; }
+.is-in .wave-draw path { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .door-path, .door-half, .door-word, .door-fade { animation: none !important; }
+  .door-path { stroke-dashoffset: 0; }
+  .door-half--r { transform: translateX(var(--door-gap, 24px)); }
+  .door-half--l { transform: translateX(calc(-1 * var(--door-gap, 24px))); }
+  .door-word { transform: none; }
+  .door-fade { opacity: 1; }
+  .reveal-line > span { transform: none; transition: none; }
+  .wave-draw path { stroke-dashoffset: 0; transition: none; }
+  .btn-primary::after { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
