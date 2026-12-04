@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+
+/* Fontes auto-hospedadas, só o subconjunto latino (português) */
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@theme {
+  --color-marinho: #12233b;
+  --color-marinho-2: #1e3a5f;
+  --color-marinho-3: #2a4a73;
+  --color-ouro: #b8924a;
+  --color-ouro-texto: #7a5c26;
+  --color-ouro-claro: #d6bd8a;
+  --color-marfim: #f7f4ee;
+  --color-areia: #ece6da;
+  --color-tinta: #22262b;
+  --color-tinta-2: #4a4f56;
+  --color-nevoa: #c9d1dc;
+
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-base: 10px;
+  --ease-fio: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 112px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-marfim text-tinta font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-feature-settings: 'kern', 'liga';
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-ouro);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .bg-marfim :focus-visible,
+  .bg-areia :focus-visible {
+    outline-color: var(--color-marinho-2);
+  }
+  ::selection { background: var(--color-ouro-claro); color: var(--color-marinho); }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+  .rotulo {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.75rem 1.35rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  /* Botão principal: o fio dourado corre sob o texto ao passar o mouse */
+  .btn-ouro {
+    background: var(--color-ouro);
+    color: var(--color-marinho);
+  }
+  .btn-ouro:hover { background: var(--color-ouro-claro); }
+  .btn-marinho {
+    background: var(--color-marinho-2);
+    color: var(--color-marfim);
+  }
+  .btn-marinho:hover { background: var(--color-marinho); }
+  .btn-linha-clara {
+    color: var(--color-marfim);
+    box-shadow: inset 0 0 0 1px rgb(247 244 238 / 0.45);
+  }
+  .btn-linha-clara:hover { box-shadow: inset 0 0 0 1px var(--color-ouro); color: #fff; }
+  .btn-linha-escura {
+    color: var(--color-marinho);
+    box-shadow: inset 0 0 0 1px rgb(18 35 59 / 0.35);
+  }
+  .btn-linha-escura:hover { box-shadow: inset 0 0 0 1px var(--color-marinho); }
+
+  .link-sublinhado {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: currentColor;
+  }
+  .link-sublinhado:hover { text-decoration-color: var(--color-ouro); }
+
+  /* Moldura dupla, tirada do escudo do logo: linha grossa por fora, fina por dentro */
+  .moldura {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .moldura::after {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgb(214 189 138 / 0.75);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .campo {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 0.95rem;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #b9b2a4;
+    color: var(--color-tinta);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .campo:hover { border-color: #8d8678; }
+  .campo:focus { outline: none; border-color: var(--color-marinho-2); box-shadow: 0 0 0 3px rgb(30 58 95 / 0.22); }
+  .campo[aria-invalid='true'] { border-color: #a3341f; box-shadow: 0 0 0 3px rgb(163 52 31 / 0.15); }
+  .campo:disabled { background: #f1eee8; color: #6b6f75; cursor: not-allowed; }
+  select.campo {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231E3A5F' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.6rem;
+  }
+}
