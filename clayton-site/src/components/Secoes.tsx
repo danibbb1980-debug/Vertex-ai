@@ -77,8 +77,8 @@ export function Sobre() {
       <div className={`wrap relative grid gap-12 ${temFoto ? 'lg:grid-cols-12 lg:items-center' : ''}`}>
         {temFoto && (
           <div className="lg:col-span-5">
-            <div className="moldura mx-auto aspect-square sm:aspect-[4/5] max-w-[420px] lg:max-w-none bg-marinho/10">
-              <Foto foto={p.fotos.sobre} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 420px, 92vw" posicao="50% 22%" />
+            <div className="moldura mx-auto aspect-square max-w-[420px] lg:max-w-none bg-marinho/10">
+              <Foto foto={p.fotos.sobre} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 420px, 92vw" posicao="50% 50%" />
             </div>
           </div>
         )}

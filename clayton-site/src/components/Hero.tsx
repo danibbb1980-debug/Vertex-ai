@@ -13,11 +13,11 @@ export function Hero() {
       <div className={`wrap grid gap-10 lg:gap-12 ${temFoto ? 'lg:grid-cols-12 lg:items-center' : ''}`}>
         {temFoto && (
           <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
-            <div className="moldura aspect-[5/4] sm:aspect-[16/10] lg:aspect-[1/1.02] bg-marinho-2">
+            <div className="moldura aspect-[5/4] sm:aspect-[16/10] lg:aspect-[4/5] bg-marinho-2">
               <Foto
                 foto={p.fotos.hero}
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                posicao="40% 38%"
+                posicao="50% 25%"
                 prioridade
               />
             </div>
