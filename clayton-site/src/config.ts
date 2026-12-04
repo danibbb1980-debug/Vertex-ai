@@ -25,7 +25,7 @@ export const CONFIG = {
     posGraduacao: '',
     fotos: {
       hero: { base: '/img/terno', larguras: [520, 800], w: 800, h: 1050, alt: 'Clayton Cardoso, advogado, de terno cinza e gravata' },
-      sobre: { base: '/img/apresentacao', larguras: [560, 880], w: 880, h: 872, alt: 'Clayton Cardoso, advogado, no escritório Família e Sucessões Advocacia' },
+      sobre: { base: '', larguras: [560, 880], w: 880, h: 872, alt: 'Clayton Cardoso, advogado, no escritório Família e Sucessões Advocacia' },
       escritorio: { base: '/img/escritorio', larguras: [560, 880], w: 880, h: 1166, alt: 'Clayton Cardoso, advogado, na sala de atendimento do escritório' },
       mesa: { base: '/img/mesa', larguras: [560, 880], w: 880, h: 1161, alt: 'Clayton Cardoso, advogado, sentado à mesa de trabalho' },
     },

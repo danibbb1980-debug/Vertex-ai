@@ -82,12 +82,15 @@ export function Sobre() {
             </div>
           </div>
         )}
-        <div className={temFoto ? 'lg:col-span-6 lg:col-start-7' : 'max-w-3xl'}>
-          <Titulo id="t-sobre">Sobre</Titulo>
-          <p className="mt-8 font-serif text-[clamp(1.6rem,2.8vw,2.2rem)] leading-[1.2] tracking-[-0.01em] text-marinho">
-            {[p.nome, p.titulo.toLowerCase(), p.oab].filter(Boolean).join(', ')}.
-          </p>
-          <p className="mt-6 max-w-[36rem] text-tinta-2">
+        <div className={temFoto ? 'lg:col-span-6 lg:col-start-7' : 'grid gap-x-12 lg:grid-cols-12'}>
+          <div className={temFoto ? '' : 'lg:col-span-5'}>
+            <Titulo id="t-sobre">Sobre</Titulo>
+            <p className="mt-8 font-serif text-[clamp(1.6rem,2.8vw,2.2rem)] leading-[1.2] tracking-[-0.01em] text-marinho">
+              {[p.nome, p.titulo.toLowerCase(), p.oab].filter(Boolean).join(', ')}.
+            </p>
+          </div>
+          <div className={temFoto ? '' : 'lg:col-span-6 lg:col-start-7 lg:pt-3'}>
+          <p className={`max-w-[36rem] text-tinta-2 ${temFoto ? 'mt-6' : 'mt-6 lg:mt-0'}`}>
             Atende no escritório {CONFIG.marca.nome}, no bairro {CONFIG.endereco.bairro}, em {CONFIG.endereco.cidade}. Cada pessoa é recebida individualmente, com tempo
             para explicar a situação e entender os caminhos possíveis.
           </p>
@@ -121,6 +124,7 @@ export function Sobre() {
               </div>
             )}
           </dl>
+          </div>
         </div>
       </div>
     </section>
