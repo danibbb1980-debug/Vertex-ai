@@ -83,6 +83,7 @@ export const STAGES: Record<LeadStage, string> = {
 
 export const FOLLOWUP_TIPOS: Record<FollowupTipo, string> = {
   followup_2du: "Follow-up (2 dias úteis)",
+  followup_10d: "Follow-up (10 dias sem resposta)",
   retomada: "Retomada (60 a 90 dias)",
   pos_venda: "Pós-venda: oferta de manutenção (30º dia)",
   outro: "Outro",
@@ -91,6 +92,7 @@ export const FOLLOWUP_TIPOS: Record<FollowupTipo, string> = {
 /** Versão curta para listas e calendário. */
 export const FOLLOWUP_TIPOS_CURTO: Record<FollowupTipo, string> = {
   followup_2du: "Follow-up",
+  followup_10d: "Follow-up 10 dias",
   retomada: "Retomada",
   pos_venda: "Pós-venda",
   outro: "Outro",

@@ -144,6 +144,10 @@ viram "Atrasado" sem recarregar a página.
 
 ### Cadência (sugestão automática, sempre editável)
 
+- Lead novo em **Contatado** → follow-up de **10 dias** após o primeiro
+  contato, para quem ainda não respondeu (no máximo um por lead). Se o lead
+  responder (sair de Contatado), ele é dispensado sozinho. Leads que já estavam
+  em Contatado ganham o seu ao abrir o painel.
 - Lead vai para **Rascunho enviado** ou **Proposta/valor enviado** → cria um
   follow-up para hoje + **2 dias úteis** (configurável). Sexta vira terça.
 - **No máximo um** follow-up de 2 dias úteis por lead. Depois de enviado, o
@@ -160,6 +164,12 @@ viram "Atrasado" sem recarregar a página.
 Adiar (+1 dia útil, +2, +7 ou outra data), dispensar e marcar como enviado
 têm "Desfazer". "Enviei antes" registra um envio esquecido com data e hora.
 Os modelos do botão "Copiar mensagem" ficam em Configurações.
+
+### Migração de 06/12/2026 (WhatsApp, Maps e follow-up de 10 dias)
+
+Rode [`supabase/migrations/20261206_leads_contato_followup_10d.sql`](supabase/migrations/20261206_leads_contato_followup_10d.sql)
+no SQL Editor **antes** de publicar esta versão. Ela adiciona os campos
+WhatsApp e Link Google Maps ao lead e libera o novo tipo de follow-up.
 
 ## Como os números são calculados
 

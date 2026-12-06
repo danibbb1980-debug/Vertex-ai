@@ -5,7 +5,7 @@ import {
   adjustmentsEnd, isRecurring, netAmount, nextRecurring, planInstallments, statusAfterReceipts,
 } from "./calc";
 import { dateBR, money } from "./format";
-import { cadenceFollowup, leadMirrorDate, postSaleFollowups } from "./followups";
+import { cadenceFollowup, contactFollowup, leadMirrorDate, postSaleFollowups, respondedDismissals } from "./followups";
 import { uid } from "./id";
 import { METHODS, PACKAGES, PLATFORMS, SALE_STATUS, SEGMENTS } from "./labels";
 import type {
@@ -215,12 +215,22 @@ export function moveLead(data: Dataset, leadId: string, stage: LeadStage, today:
   return withCadence(data, moved, today);
 }
 
-/** Aplica a regra de cadência a um lead salvo (novo ou editado). */
+/**
+ * Aplica as regras automáticas a um lead salvo (novo ou com estágio alterado):
+ * follow-up de 10 dias em "Contatado", de 2 dias úteis em Rascunho/Proposta,
+ * e dispensa o de 10 dias quando o lead responde.
+ */
 export function withCadence(data: Dataset, lead: Lead, today: ISODate): Changes {
-  const fu = cadenceFollowup(data.followups ?? [], lead, today, data.settings);
-  if (!fu) return { leads: [lead] };
-  const mirror = leadMirrorDate([...(data.followups ?? []), fu], lead.id);
-  return { leads: [{ ...lead, next_followup_at: mirror }], followups: [fu] };
+  const existing = data.followups ?? [];
+  const followups: Followup[] = [
+    ...respondedDismissals(existing, lead),
+    ...[contactFollowup(existing, lead, today), cadenceFollowup(existing, lead, today, data.settings)]
+      .filter((f): f is Followup => !!f),
+  ];
+  if (!followups.length) return { leads: [lead] };
+  const changed = new Map(followups.map((f) => [f.id, f]));
+  const all = [...existing.filter((f) => !changed.has(f.id)), ...followups];
+  return { leads: [{ ...lead, next_followup_at: leadMirrorDate(all, lead.id) }], followups };
 }
 
 export function softDelete<T extends { deleted_at: string | null; updated_at: string }>(row: T): T {

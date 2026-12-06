@@ -11,12 +11,16 @@ import type {
 
 export const DEFAULT_BUSINESS_DAYS = 2;
 export const DEFAULT_RETAKE_DAYS = 60;
+/** Dias corridos após o primeiro contato para o follow-up de quem não respondeu. */
+export const CONTACT_FOLLOWUP_DAYS = 10;
 /** Estágios que disparam o follow-up de 2 dias úteis. */
 export const CADENCE_STAGES: LeadStage[] = ["rascunho", "proposta"];
 
 export const DEFAULT_TEMPLATES: Record<FollowupTipo, string> = {
   followup_2du:
     "Olá, {nome}! Passando para saber se você conseguiu ver o que enviei. Fico à disposição para ajustar o que precisar.",
+  followup_10d:
+    "Olá, {nome}! Tudo bem? Entrei em contato há alguns dias sobre um site para o seu negócio. Faz sentido conversarmos esta semana?",
   retomada:
     "Olá, {nome}! Tudo bem? Conversamos há um tempo sobre o seu site. Se fizer sentido retomar agora, posso enviar uma proposta atualizada.",
   pos_venda:
@@ -283,6 +287,44 @@ export function cadenceFollowup(
     tipo: "followup_2du", lead_id: lead.id, canal: channelFromOrigin(lead.origin),
     data_prevista: addBusinessDays(today, settings.followup_business_days || DEFAULT_BUSINESS_DAYS),
   });
+}
+
+/**
+ * Follow-up de 10 dias: lead ainda em "Contatado" (não respondeu) ganha um
+ * follow-up 10 dias corridos após o primeiro contato. No máximo um por lead
+ * (um que foi excluído ou dispensado não volta).
+ */
+export function contactFollowup(followups: Followup[], lead: Pick<Lead, "id" | "stage" | "origin" | "stage_dates" | "created_at" | "deleted_at">, today: ISODate): Followup | null {
+  if (lead.deleted_at || lead.stage !== "contatado") return null;
+  if (followups.some((f) => f.lead_id === lead.id && f.tipo === "followup_10d")) return null;
+  const first = lead.stage_dates.contatado ?? (lead.created_at ? dateInSaoPaulo(lead.created_at) : today);
+  return newFollowup({
+    tipo: "followup_10d", lead_id: lead.id, canal: channelFromOrigin(lead.origin),
+    data_prevista: plusDays(first, CONTACT_FOLLOWUP_DAYS),
+  });
+}
+
+/** Quando o lead responde (sai de "Contatado"), o follow-up de 10 dias em aberto deixa de fazer sentido. */
+export function respondedDismissals(followups: Followup[], lead: Pick<Lead, "id" | "stage">): Followup[] {
+  if (lead.stage === "contatado") return [];
+  const now = nowISO();
+  return followups
+    .filter((f) => f.lead_id === lead.id && f.tipo === "followup_10d" && isOpen(f))
+    .map((f) => ({ ...f, dispensado_em: now, motivo_dispensa: lead.stage === "perdido" ? "Lead encerrado" : "Lead respondeu", updated_at: now }));
+}
+
+/**
+ * Cria os follow-ups de 10 dias que faltam (leads em "Contatado" de antes
+ * desta regra). Roda ao abrir o painel; idempotente.
+ */
+export function ensureContactFollowups(data: Pick<Dataset, "followups" | "leads">, today: ISODate): FollowupChanges {
+  const created: Followup[] = [];
+  for (const l of data.leads) {
+    const f = contactFollowup([...data.followups, ...created], l, today);
+    if (f) created.push(f);
+  }
+  if (!created.length) return {};
+  return withMirror(data, { followups: created });
 }
 
 /**

@@ -2,6 +2,7 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode,
 } from "react";
 import { todayISO } from "../domain/format";
+import { ensureContactFollowups } from "../domain/followups";
 import { applyChanges, ensureRecurring, type Changes } from "../domain/service";
 import type { Dataset, Settings, TableName } from "../domain/types";
 import type { Repo } from "./repo";
@@ -116,9 +117,16 @@ export function StoreProvider({
   }, [persist, reload, repo]);
 
   // Planos mensais: cria as mensalidades que venceram desde o último acesso.
+  // Uma vez por dia (evita duplicar no modo de desenvolvimento do React).
+  const ensuredFor = useRef<string | null>(null);
   useEffect(() => {
+    if (ensuredFor.current === today) return;
+    ensuredFor.current = today;
     const changes = ensureRecurring(dataRef.current, today);
     if (changes.installments?.length) void commit(changes);
+    // Follow-up de 10 dias para leads em "Contatado" que ainda não têm um.
+    const contact = ensureContactFollowups(dataRef.current, today);
+    if (contact.followups?.length) void commit(contact);
   }, [today, commit]);
 
   const value = useMemo<StoreValue>(() => ({

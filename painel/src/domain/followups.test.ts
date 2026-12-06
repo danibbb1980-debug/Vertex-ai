@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { applyChanges, moveLead, saveSale, type SaleDraft } from "./service";
+import { applyChanges, moveLead, saveSale, withCadence, type SaleDraft } from "./service";
+import { safeMapsUrl, whatsappLink } from "./contact";
 import { todayISO } from "./format";
 import {
-  addBusinessDays, cadenceFollowup, closeLead, daysLate, dismiss, followupStatus, isWeekend, leadFollowupStatus,
+  addBusinessDays, cadenceFollowup, closeLead, contactFollowup, ensureContactFollowups, daysLate, dismiss, followupStatus, isWeekend, leadFollowupStatus,
   leadMirrorDate, markSent, messageFor, migrateLeadsToFollowups, newFollowup, nextMonday, postpone,
   scheduleRetake,
 } from "./followups";
@@ -249,5 +250,67 @@ describe("selo do lead e mensagem", () => {
   it("modelo de mensagem substitui {nome} e aceita modelo editado", () => {
     expect(messageFor(defaultSettings(), "followup_2du", "Ana")).toMatch(/^Olá, Ana!/);
     expect(messageFor({ followup_templates: { retomada: "Oi {nome}, tudo certo?" } }, "retomada", "Bia")).toBe("Oi Bia, tudo certo?");
+  });
+});
+
+describe("follow-up de 10 dias (sem resposta)", () => {
+  it("lead novo em Contatado ganha follow-up 10 dias após o primeiro contato", () => {
+    const novo = lead({ id: "n1", stage: "contatado", stage_dates: { contatado: "2026-12-06" }, origin: "whatsapp" });
+    const changes = withCadence(dataset({ leads: [] }), novo, "2026-12-06");
+    const f = changes.followups!.find((x) => x.tipo === "followup_10d")!;
+    expect(f).toMatchObject({ lead_id: "n1", canal: "whatsapp", data_prevista: "2026-12-16", enviado_em: null });
+    expect(changes.leads![0].next_followup_at).toBe("2026-12-16");
+  });
+  it("no máximo um por lead, mesmo se o anterior foi dispensado ou excluído", () => {
+    const old = fu({ tipo: "followup_10d", dispensado_em: "2026-12-01T10:00:00Z" });
+    expect(contactFollowup([old], lead(), "2026-12-06")).toBeNull();
+    expect(contactFollowup([fu({ tipo: "followup_10d", deleted_at: "2026-12-01T10:00:00Z" })], lead(), "2026-12-06")).toBeNull();
+  });
+  it("só para quem não respondeu (estágio Contatado)", () => {
+    expect(contactFollowup([], lead({ stage: "respondeu" }), "2026-12-06")).toBeNull();
+    expect(contactFollowup([], lead({ deleted_at: "2026-12-01T00:00:00Z" }), "2026-12-06")).toBeNull();
+  });
+  it("quando o lead responde, o follow-up de 10 dias em aberto é dispensado", () => {
+    const f10 = fu({ tipo: "followup_10d", data_prevista: "2026-12-11" });
+    const data = dataset({ followups: [f10], leads: [lead({ next_followup_at: "2026-12-11" })] });
+    const changes = moveLead(data, "l1", "respondeu", "2026-12-06");
+    const d = changes.followups!.find((x) => x.id === f10.id)!;
+    expect(d.dispensado_em).not.toBeNull();
+    expect(d.motivo_dispensa).toBe("Lead respondeu");
+    expect(changes.leads![0].next_followup_at).toBeNull();
+  });
+  it("o de 2 dias úteis continua existindo junto com o de 10 dias", () => {
+    const f10 = fu({ tipo: "followup_10d", data_prevista: "2026-12-11" });
+    const data = dataset({ followups: [f10] });
+    const tipos = moveLead(data, "l1", "rascunho", "2026-12-04").followups!.map((x) => x.tipo).sort();
+    expect(tipos).toEqual(["followup_10d", "followup_2du"]); // 10d dispensado + 2du criado
+  });
+  it("leads antigos em Contatado ganham o follow-up ao abrir o painel (sem duplicar)", () => {
+    const data = dataset({
+      leads: [
+        lead({ id: "a", stage: "contatado", stage_dates: { contatado: "2026-11-20" } }),
+        lead({ id: "b", stage: "proposta" }),
+      ],
+    });
+    const c = ensureContactFollowups(data, "2026-12-06");
+    expect(c.followups!.map((f) => [f.lead_id, f.data_prevista])).toEqual([["a", "2026-11-30"]]);
+    expect(followupStatus(c.followups![0], "2026-12-06")).toBe("atrasado");
+    expect(ensureContactFollowups(applyChanges(data, c), "2026-12-06")).toEqual({});
+  });
+});
+
+describe("links de contato do lead", () => {
+  it("WhatsApp: número livre vira wa.me com 55", () => {
+    expect(whatsappLink("35984487206")).toBe("https://wa.me/5535984487206");
+    expect(whatsappLink("(35) 9 8448-7206")).toBe("https://wa.me/5535984487206");
+    expect(whatsappLink("+55 35 98448-7206")).toBe("https://wa.me/5535984487206");
+    expect(whatsappLink("123")).toBeNull();
+    expect(whatsappLink(null)).toBeNull();
+  });
+  it("Maps: só links http(s)", () => {
+    expect(safeMapsUrl("https://maps.app.goo.gl/abc123")).toBe("https://maps.app.goo.gl/abc123");
+    expect(safeMapsUrl("javascript:alert(1)")).toBeNull();
+    expect(safeMapsUrl("maps.google.com")).toBeNull();
+    expect(safeMapsUrl("")).toBeNull();
   });
 });

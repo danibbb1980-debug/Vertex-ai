@@ -10,6 +10,7 @@ import {
 import { moveLead, restore, softDelete, uid, withCadence, type Changes } from "../domain/service";
 import type { FollowupCanal, FollowupTipo, Lead, LeadStage } from "../domain/types";
 import { FollowupRow, STATUS_TONE, useFollowupActions } from "../ui/followups";
+import { safeMapsUrl, whatsappLink } from "../domain/contact";
 import { groupFollowups } from "./Followups";
 import { navigate } from "../data/router";
 import { alive, useStore } from "../data/store";
@@ -37,6 +38,7 @@ function blank(today: string): Lead {
   return {
     id: uid(), name: "", segment: "outro", origin: "instagram", stage: "contatado", stage_dates: { contatado: today },
     offered_amount: null, last_contact_at: today, next_followup_at: null, lost_reason: null, notes: null, sale_id: null,
+    whatsapp: null, maps_url: null,
     created_at: now, updated_at: now, deleted_at: null,
   };
 }
@@ -127,10 +129,19 @@ export function Funnel({ focus }: { focus: string | null }) {
   }
 
   async function remove(l: Lead) {
-    const ok = await ask({ title: `Excluir ${l.name}?`, body: "O lead sai do funil. Dá para desfazer logo em seguida.", confirm: "Excluir", danger: true });
+    const ok = await ask({
+      title: "Excluir lead",
+      body: <>Tem certeza que deseja excluir este lead?<span className="mt-1 block font-medium text-ink">{l.name}</span></>,
+      confirm: "Excluir", danger: true,
+    });
     if (!ok) return;
     setEditing(null);
-    await commit({ leads: [softDelete(l)] }, { message: "Lead excluído.", undo: { leads: [restore(l)] } });
+    // Os follow-ups em aberto do lead saem junto (e voltam no "Desfazer").
+    const openFu = data.followups.filter((f) => f.lead_id === l.id && !f.deleted_at && !f.enviado_em && !f.dispensado_em);
+    await commit(
+      { leads: [softDelete(l)], followups: openFu.map(softDelete) },
+      { message: "Lead excluído.", undo: { leads: [restore(l)], followups: openFu.map(restore) } },
+    );
   }
 
   function onDrop(e: DragEvent, stage: LeadStage) {
@@ -218,12 +229,19 @@ export function Funnel({ focus }: { focus: string | null }) {
                   {col.map((l) => (
                     <li key={l.id} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", l.id)}
                       className="rounded-lg border border-line bg-surface p-2.5">
-                      <button type="button" onClick={() => setEditing(l)} className="block w-full text-left">
-                        <span className="block truncate font-medium underline-offset-2 hover:underline">{l.name}</span>
-                        <span className="block text-[12.5px] text-ink-3">
-                          {SEGMENTS[l.segment]} · {ORIGINS[l.origin]}{l.offered_amount ? ` · ${money(l.offered_amount)}` : ""}
+                      <div className="flex items-start gap-1">
+                        <button type="button" onClick={() => setEditing(l)} className="block min-w-0 flex-1 text-left">
+                          <span className="block truncate font-medium underline-offset-2 hover:underline">{l.name}</span>
+                          <span className="block text-[12.5px] text-ink-3">
+                            {SEGMENTS[l.segment]} · {ORIGINS[l.origin]}{l.offered_amount ? ` · ${money(l.offered_amount)}` : ""}
+                          </span>
+                        </button>
+                        <span className="-mr-1 -mt-1 flex shrink-0">
+                          <IconButton label={`Editar ${l.name}`} onClick={() => setEditing(l)}><PencilIcon /></IconButton>
+                          <IconButton label={`Excluir ${l.name}`} onClick={() => remove(l)} danger><TrashIcon /></IconButton>
                         </span>
-                      </button>
+                      </div>
+                      <LeadContactLinks lead={l} />
                       <LeadFollowupBadge lead={l} today={today} />
                       <label className="mt-2 block">
                         <span className="sr-only">Mover {l.name} para</span>
@@ -266,18 +284,30 @@ function LeadDialog({ lead, isNew, onClose, onSave, onDelete }: {
 }) {
   const [l, setL] = useState(lead);
   const [error, setError] = useState<string | null>(null);
+  const [mapsError, setMapsError] = useState<string | null>(null);
   const set = <K extends keyof Lead>(k: K, v: Lead[K]) => setL((x) => ({ ...x, [k]: v }));
+  function submit() {
+    if (!l.name.trim()) return setError("Informe o nome.");
+    const maps = l.maps_url?.trim() || null;
+    if (maps && !safeMapsUrl(maps)) return setMapsError("Cole o link completo, começando com https://");
+    onSave({ ...l, whatsapp: l.whatsapp?.trim() || null, maps_url: maps });
+  }
   return (
     <Dialog open onClose={onClose} title={isNew ? "Novo lead" : l.name || "Lead"} wide
       footer={<>
         {!isNew && <Button variant="ghost" className="mr-auto" onClick={() => onDelete(lead)}>Excluir</Button>}
         <Button onClick={onClose}>Voltar</Button>
-        <Button variant="primary" onClick={() => (l.name.trim() ? onSave(l) : setError("Informe o nome."))}>Salvar</Button>
+        <Button variant="primary" onClick={submit}>Salvar</Button>
       </>}>
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField label="Nome" required className="sm:col-span-2" value={l.name} onChange={(e) => { setError(null); set("name", e.target.value); }} error={error ?? undefined} autoFocus={isNew} />
         <SelectField label="Segmento" value={l.segment} options={entries(SEGMENTS)} onChange={(v) => set("segment", v)} />
         <SelectField label="Origem" value={l.origin} options={entries(ORIGINS)} onChange={(v) => set("origin", v)} />
+        <TextField label="WhatsApp" type="tel" inputMode="tel" autoComplete="off" maxLength={40}
+          placeholder="35984487206" value={l.whatsapp ?? ""} onChange={(e) => set("whatsapp", e.target.value)} />
+        <TextField label="Link Google Maps" type="url" inputMode="url" autoComplete="off" maxLength={2000}
+          placeholder="https://maps.app.goo.gl/…" value={l.maps_url ?? ""} error={mapsError ?? undefined}
+          onChange={(e) => { setMapsError(null); set("maps_url", e.target.value); }} />
         <SelectField label="Estágio" value={l.stage} options={ALL_STAGES.map((s) => [s, STAGES[s]] as [LeadStage, string])} onChange={(v) => set("stage", v)} />
         <MoneyField label="Valor ofertado" value={l.offered_amount} onChange={(v) => set("offered_amount", v)} allowEmpty />
         <DateField label="Último contato" value={l.last_contact_at} onChange={(v) => set("last_contact_at", v)} />
@@ -363,5 +393,64 @@ function LeadFollowups({ lead, isNew }: { lead: Lead; isNew: boolean }) {
         </>
       )}
     </section>
+  );
+}
+
+/** Botão só com ícone, rótulo para leitor de tela e área de toque de 36 px. */
+function IconButton({ label, onClick, danger, children }: { label: string; onClick: () => void; danger?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button" onClick={onClick} aria-label={label} title={label}
+      className={cx(
+        "inline-flex h-9 w-9 items-center justify-center rounded-md text-ink-3 transition-colors duration-150",
+        danger ? "hover:bg-danger-soft hover:text-danger" : "hover:bg-surface-2 hover:text-ink",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+/** Ícones de WhatsApp e Google Maps no card, só quando preenchidos. */
+function LeadContactLinks({ lead }: { lead: Lead }) {
+  const wa = whatsappLink(lead.whatsapp);
+  const maps = safeMapsUrl(lead.maps_url);
+  if (!wa && !maps) return null;
+  const cls = "inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-medium text-ink-2 no-underline transition-colors duration-150 hover:bg-surface-2 hover:text-ink";
+  return (
+    <div className="-ml-2 mt-1 flex flex-wrap items-center">
+      {wa && (
+        <a href={wa} target="_blank" rel="noreferrer noopener" className={cls} aria-label={`Abrir WhatsApp de ${lead.name}`} title={lead.whatsapp ?? undefined}>
+          <WhatsAppIcon /> WhatsApp
+        </a>
+      )}
+      {maps && (
+        <a href={maps} target="_blank" rel="noreferrer noopener" className={cls} aria-label={`Abrir ${lead.name} no Google Maps`}>
+          <MapPinIcon /> Maps
+        </a>
+      )}
+    </div>
+  );
+}
+
+const ICON = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+
+function PencilIcon() {
+  return <svg {...ICON}><path d="M4 20h4L19 9l-4-4L4 16v4Z" /><path d="m13.5 6.5 4 4" /></svg>;
+}
+
+function TrashIcon() {
+  return <svg {...ICON}><path d="M4 7h16" /><path d="M10 11v6M14 11v6" /><path d="M6 7l1 13h10l1-13" /><path d="M9 7V4h6v3" /></svg>;
+}
+
+function MapPinIcon() {
+  return <svg {...ICON}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>;
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg width={16} height={16} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" />
+    </svg>
   );
 }
