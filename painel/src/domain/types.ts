@@ -12,7 +12,7 @@ export type CostCategory =
   | "ferramentas" | "dominio" | "hospedagem" | "taxas" | "impostos" | "marketing" | "outros";
 export type Recurrence = "mensal" | "anual" | "unica";
 export type LeadStage = "contatado" | "respondeu" | "rascunho" | "proposta" | "fechado" | "perdido";
-export type FollowupTipo = "followup_2du" | "retomada" | "pos_venda" | "outro";
+export type FollowupTipo = "followup_2du" | "followup_10d" | "retomada" | "pos_venda" | "outro";
 export type FollowupCanal = "whatsapp" | "instagram" | "email" | "outro";
 /** Calculado, nunca gravado. */
 export type FollowupStatus = "enviado" | "dispensado" | "atrasado" | "hoje" | "pendente";
@@ -91,6 +91,10 @@ export interface Lead extends Row {
   lost_reason: string | null;
   notes: string | null;
   sale_id: string | null;
+  /** WhatsApp do lead, formato livre (ex.: 35984487206). */
+  whatsapp?: string | null;
+  /** Link do estabelecimento no Google Maps. */
+  maps_url?: string | null;
 }
 
 /**
