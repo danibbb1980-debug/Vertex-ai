@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://barbara-poline-rascunho.vercel.app/sitemap.xml
