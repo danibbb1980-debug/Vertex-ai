@@ -21,10 +21,9 @@
 <meta property="og:image:alt" content="Cliente da Gimenes Barbershop com barba grisalha modelada">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="/img/barba-grisalha-640.webp" imagesrcset="/img/barba-grisalha-640.webp 640w, /img/barba-grisalha-1200.webp 1200w" imagesizes="(min-width: 900px) 62vw, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;700&display=swap">
 
 <script type="application/ld+json">
 {
@@ -89,6 +88,8 @@
 </script>
 
 <style>
+@font-face{ font-family:"Playfair Display"; font-style:normal; font-weight:500 700; font-display:swap; src:url(/fonts/playfair-latin.woff2) format("woff2"); }
+@font-face{ font-family:Manrope; font-style:normal; font-weight:400 700; font-display:swap; src:url(/fonts/manrope-latin.woff2) format("woff2"); }
 :root{
   --couro:#15110E; --couro-2:#1D1814; --osso:#EEE7DB; --osso-2:#B3A898;
   --latao:#C59D5F; --latao-escuro:#9C7A45; --linha:rgba(238,231,219,.14);
@@ -132,7 +133,7 @@ a{ color:inherit; }
 /* cabeçalho */
 .topo{ position:absolute; inset:0 0 auto 0; z-index:10; }
 .topo .wrap{ display:flex; align-items:center; justify-content:space-between; min-height:76px; gap:16px; }
-.marca{ font:700 1.25rem/1 var(--serif); text-decoration:none; letter-spacing:.01em; }
+.marca{ font:700 1.25rem/1 var(--serif); text-decoration:none; letter-spacing:.01em; display:inline-block; padding:6px 0; }
 .marca small{ display:block; font:500 .75rem/1.4 var(--sans); color:var(--osso-2); letter-spacing:.02em; margin-top:4px; }
 .nav{ display:none; gap:28px; }
 .nav a{ text-decoration:none; color:var(--osso-2); font-weight:500; padding:10px 0; }
@@ -212,7 +213,8 @@ a{ color:inherit; }
 
 /* quadro de preços */
 .precos{ display:grid; gap:56px; }
-@media (min-width:900px){ .precos{ grid-template-columns:1fr 1fr; gap:72px; margin-left:72px; } }
+@media (min-width:700px){ .precos{ grid-template-columns:1fr 1fr; gap:48px; } }
+@media (min-width:900px){ .precos{ gap:72px; margin-left:72px; } }
 .grupo h3{ margin:0 0 8px; font:600 1rem/1.4 var(--sans); color:var(--osso-2); }
 .lista{ list-style:none; margin:0; padding:0; }
 .item{ padding:18px 0; border-bottom:1px solid var(--linha); }
@@ -234,7 +236,8 @@ a{ color:inherit; }
 .combos-cab h3{ margin:0; font:700 clamp(1.625rem, 5vw, 2.125rem)/1.15 var(--serif); }
 .combos-cab p{ margin:0; color:var(--osso-2); max-width:52ch; }
 .combos .lista{ display:grid; column-gap:56px; }
-@media (min-width:900px){ .combos .lista{ grid-template-columns:1fr 1fr; } }
+@media (min-width:700px){ .combos .lista{ grid-template-columns:1fr 1fr; column-gap:40px; } }
+@media (min-width:900px){ .combos .lista{ column-gap:56px; } }
 .economia{ color:var(--latao); }
 
 /* galeria */
@@ -266,6 +269,7 @@ a{ color:inherit; }
 .endereco{ margin:32px 0 0; font-style:normal; font-size:1.125rem; line-height:1.5; }
 .local-acoes{ display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
 .mapa{ position:relative; min-height:340px; background:var(--couro-2); border:1px solid var(--linha); }
+.mapa iframe:focus-visible{ outline:2px solid var(--latao); outline-offset:3px; }
 .mapa iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(.85) contrast(1.05); }
 @media (min-width:900px){ .mapa{ min-height:100%; } }
 
@@ -306,7 +310,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
 .rodape .marca{ color:var(--osso); }
 .rodape h2{ margin:0 0 8px; font:600 .9375rem/1.4 var(--sans); color:var(--osso); }
 .rodape p, .rodape address{ margin:0; font-style:normal; }
-.rodape a{ text-decoration:underline; text-decoration-color:rgba(238,231,219,.3); text-underline-offset:3px; display:inline-block; padding:6px 0; }
+.rodape a{ text-decoration:underline; text-decoration-color:rgba(238,231,219,.3); text-underline-offset:3px; display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
 .rodape a:hover{ color:var(--osso); text-decoration-color:var(--latao); }
 
 /* whatsapp flutuante */
@@ -332,7 +336,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
 
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="#topo" aria-label="Gimenes Barbershop, início">Gimenes<small>Barbershop · Poços de Caldas</small></a>
+    <a class="marca" href="#topo">Gimenes<small>Barbershop · Poços de Caldas</small></a>
     <nav class="nav" aria-label="Seções">
       <a href="#servicos">Serviços e preços</a>
       <a href="#galeria">Galeria</a>

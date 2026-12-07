@@ -82,8 +82,8 @@
         'Horário: ' + hora.value;
       if (f.obs.value.trim()) msg += '\nObservação: ' + f.obs.value.trim();
       var url = 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg);
-      var w = window.open(url, '_blank', 'noopener');
-      if (!w) location.href = url;
+      var w = window.open(url, '_blank');
+      if (w) w.opener = null; else location.href = url;
     });
   }
 
