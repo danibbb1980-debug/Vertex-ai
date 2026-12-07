@@ -106,7 +106,7 @@ address{font-style:normal}
 @media (max-width:520px){.proof__stars{display:none}}
 
 /* Serviços: o quadro amarelo */
-.services{background:var(--amarelo);color:var(--preto);padding-block:var(--section);margin-top:var(--section)}
+.services{background:var(--amarelo);color:var(--preto);padding-block:var(--section);margin-top:clamp(32px,5vw,56px)}
 .services__head{display:grid;gap:20px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
 .services__head p{max-width:46ch;font-weight:600}
 @media (min-width:900px){.services__head{grid-template-columns:1.1fr 1fr}}
@@ -173,6 +173,7 @@ address{font-style:normal}
 .visit{padding-block:var(--section);border-top:1px solid var(--linha)}
 .visit__grid{display:grid;gap:clamp(40px,6vw,80px)}
 @media (min-width:900px){.visit__grid{grid-template-columns:1fr 1.1fr;align-items:stretch}}
+.visit .display{font-size:clamp(2.6rem,1.6rem + 3.6vw,4.75rem)}
 .visit address{margin-top:24px;font-size:1.125rem;color:#D9D9D9}
 .visit__status{margin-top:20px;display:inline-flex;align-items:center;gap:10px;font-weight:800}
 .visit__status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cinza)}
