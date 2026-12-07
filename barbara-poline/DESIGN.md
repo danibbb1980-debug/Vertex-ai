@@ -9,12 +9,12 @@ Direção: **escritório discreto, à noite**. O grafite do logo é a sala; o do
 | `--graphite` | `#2B2B2B` | Fundo das seções escuras (hero, abordagem, rodapé). Cor do logo. |
 | `--graphite-2` | `#242424` | Fundo alternativo escuro (rodapé), separação sem borda. |
 | `--gold` | `#E0AC5D` | Extraído do logo. Monograma, filetes, botão principal, foco. Nunca em texto corrido sobre claro. |
-| `--gold-ink` | `#7A5720` | Dourado escurecido para texto/links sobre fundo claro (contraste 5,6:1 com `--paper`). |
+| `--gold-ink` | `#7A5720` | Dourado escurecido para texto/links sobre fundo claro (contraste 5,7:1 com `--paper`). |
 | `--paper` | `#F2F0EC` | Fundo das seções claras (off-white frio, não creme). |
-| `--ivory` | `#EEEAE3` | Texto principal sobre grafite (contraste 11:1). |
-| `--mute-dark` | `#B3ADA3` | Texto secundário sobre grafite (6,6:1). |
+| `--ivory` | `#EEEAE3` | Texto principal sobre grafite (contraste 11,8:1). |
+| `--mute-dark` | `#B3ADA3` | Texto secundário sobre grafite (6,3:1). |
 | `--ink` | `#2B2B2B` | Texto principal sobre `--paper`. |
-| `--mute-light` | `#5C5852` | Texto secundário sobre `--paper` (6,4:1). |
+| `--mute-light` | `#5C5852` | Texto secundário sobre `--paper` (6,2:1). |
 | `--rule-dark` / `--rule-light` | `rgba(224,172,93,.28)` / `rgba(43,43,43,.14)` | Filetes. |
 
 Sem gradientes decorativos. Textura: ruído SVG a 4% de opacidade sobre o grafite.
@@ -31,7 +31,7 @@ Sem gradientes decorativos. Textura: ruído SVG a 4% de opacidade sobre o grafit
 
 - Base 8px. Seções: `clamp(5rem, 10vw, 9rem)` vertical.
 - Container 1200px, margem lateral `clamp(1.25rem, 5vw, 3rem)`.
-- Grade de 12 colunas no desktop; texto alinhado à esquerda sempre. Retrato do hero ocupa 5 colunas.
+- Grade de 12 colunas no desktop; texto alinhado à esquerda sempre. Hero em duas colunas (7/5) a partir de 760px; abaixo disso o retrato vem depois do texto.
 
 ## Raio e bordas
 

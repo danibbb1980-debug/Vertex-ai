@@ -31,7 +31,7 @@
 
 <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/img/barbara-poline-640.avif" imagesrcset="/assets/img/barbara-poline-420.avif 420w, /assets/img/barbara-poline-640.avif 640w" imagesizes="(min-width: 900px) 34vw, 82vw" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/barbara-poline-640.avif" imagesrcset="/assets/img/barbara-poline-420.avif 420w, /assets/img/barbara-poline-640.avif 640w" imagesizes="(min-width: 760px) 34vw, 90vw" type="image/avif" fetchpriority="high">
 
 <script type="application/ld+json">
 {
@@ -131,7 +131,7 @@ p{margin:0}
 /* ---------- header ---------- */
 .site-header{position:absolute;inset:0 0 auto;z-index:20}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.25rem}
-.brand{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--ivory)}
+.brand{display:flex;align-items:center;gap:.85rem;min-height:44px;text-decoration:none;color:var(--ivory)}
 .brand img{width:clamp(40px,11vw,52px);height:auto}
 .brand-words{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
 .brand-name{font-family:var(--serif);font-weight:500;font-size:clamp(.95rem,3.6vw,1.2rem);letter-spacing:.16em;color:var(--gold)}
@@ -162,9 +162,9 @@ p{margin:0}
 .portrait img{position:relative;z-index:1;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:saturate(.92) contrast(1.02)}
 .portrait figcaption{position:relative;z-index:1;margin-top:2.75rem;font-size:.875rem;color:var(--mute-dark)}
 .portrait figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--ivory);letter-spacing:.01em}
-@media (min-width:900px){
-  .hero-grid{grid-template-columns:7fr 5fr;gap:4rem}
-  .portrait{justify-self:end;width:100%;max-width:420px}
+@media (min-width:760px){
+  .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2.5rem,5vw,4rem)}
+  .portrait{justify-self:end;width:calc(100% - 1.25rem);max-width:420px}
 }
 
 /* ---------- buttons ---------- */
@@ -340,8 +340,8 @@ h2{font-size:clamp(2.1rem,4.6vw,3.2rem)}
       </div>
       <figure class="portrait">
         <picture>
-          <source type="image/avif" srcset="/assets/img/barbara-poline-420.avif 420w, /assets/img/barbara-poline-640.avif 640w" sizes="(min-width: 900px) 34vw, 82vw">
-          <source type="image/webp" srcset="/assets/img/barbara-poline-420.webp 420w, /assets/img/barbara-poline-640.webp 640w" sizes="(min-width: 900px) 34vw, 82vw">
+          <source type="image/avif" srcset="/assets/img/barbara-poline-420.avif 420w, /assets/img/barbara-poline-640.avif 640w" sizes="(min-width: 760px) 34vw, 90vw">
+          <source type="image/webp" srcset="/assets/img/barbara-poline-420.webp 420w, /assets/img/barbara-poline-640.webp 640w" sizes="(min-width: 760px) 34vw, 90vw">
           <img src="/assets/img/barbara-poline-640.jpg" width="640" height="800" alt="Retrato da advogada Bárbara Poline, de roupa preta, diante de um fundo escuro" fetchpriority="high" decoding="async">
         </picture>
         <figcaption><b>Bárbara Poline</b>Advogada e consultora cível e trabalhista</figcaption>
