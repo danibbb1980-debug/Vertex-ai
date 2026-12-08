@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brunobarber-rascunho.vercel.app/sitemap.xml
