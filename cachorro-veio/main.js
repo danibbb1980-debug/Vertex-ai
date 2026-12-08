@@ -76,11 +76,11 @@
       const campos = [form.elements.nome, form.elements.servico, dia, hora];
       let primeiro = null;
       campos.forEach((c) => {
-        const vazio = !c.value.trim();
+        const vazio = !c.value.trim() && !(c === hora && !dia.value); // sem dia, o erro é só do dia
         erro(c, vazio);
         if (vazio && !primeiro) primeiro = c;
       });
-      if (primeiro) { primeiro.focus(); return; }
+      if (primeiro || !hora.value) { (primeiro || dia).focus(); return; }
 
       const msg = [
         ABERTURA,
@@ -92,8 +92,9 @@
       ].join("\n");
       const url = "https://wa.me/" + FONE + "?text=" + encodeURIComponent(msg);
       document.getElementById("form-status").textContent = "Abrindo o WhatsApp com a mensagem pronta. É só enviar.";
-      const janela = window.open(url, "_blank", "noopener");
-      if (!janela) window.location.href = url;
+      const janela = window.open(url, "_blank");
+      if (janela) janela.opener = null;
+      else window.location.href = url; // pop-up bloqueado: abre na mesma aba
     });
   }
 
