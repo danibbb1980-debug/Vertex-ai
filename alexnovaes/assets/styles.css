@@ -195,7 +195,8 @@ p{margin:0}
 .footer__links{list-style:none;margin:0;padding:0}
 .footer__links a{display:inline-flex;min-height:40px;align-items:center;text-decoration:none;border-bottom:1px solid transparent}
 .footer__links a:hover{border-color:var(--osso)}
-.footer__base{margin-top:48px;padding-top:24px;border-top:1px solid var(--fio);max-width:calc(var(--wrap) - 2*var(--gutter));font-size:14px;color:var(--po)}
+.footer__base p{padding-top:24px;border-top:1px solid var(--fio)}
+.footer__base{margin-top:48px;font-size:14px;color:var(--po)}
 
 /* Flutuantes */
 .float{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;transform:translateY(calc(100% + 48px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s}

@@ -28,15 +28,20 @@
     document.querySelectorAll('.hours tr[data-days]').forEach(function (tr) {
       if (tr.dataset.days.split(',').indexOf(String(day)) > -1) tr.classList.add('is-today');
     });
-    var close = day === 0 ? null : (day === 6 ? 18 * 60 : 19 * 60);
+    var open = day >= 4 && day <= 6 ? 8 * 60 : 9 * 60;
+    var close = day === 0 ? null : 19 * 60;
+    var fmt = function (m) { return (m / 60) + ':00'; };
     var now = document.getElementById('agora');
     if (now) {
-      if (close && mins >= 540 && mins < close) {
-        now.textContent = 'Aberto agora, até ' + (close / 60) + ':00.';
-      } else if (close && mins < 540) {
-        now.textContent = 'Fechado agora. Abre hoje às 9:00.';
+      if (close && mins >= open && mins < close) {
+        now.textContent = 'Aberto agora, até ' + fmt(close) + '.';
+      } else if (close && mins < open) {
+        now.textContent = 'Fechado agora. Abre hoje às ' + fmt(open) + '.';
+      } else if (day === 6 || day === 0) {
+        now.textContent = 'Fechado agora. Abre segunda às 9:00.';
       } else {
-        now.textContent = day === 6 || day === 0 ? 'Fechado agora. Abre segunda às 9:00.' : 'Fechado agora. Abre amanhã às 9:00.';
+        var next = day + 1 >= 4 ? 8 * 60 : 9 * 60;
+        now.textContent = 'Fechado agora. Abre amanhã às ' + fmt(next) + '.';
       }
       now.hidden = false;
     }
