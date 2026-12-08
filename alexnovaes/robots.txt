@@ -1,0 +1,5 @@
+# Rascunho: as páginas trazem noindex. O rastreio fica liberado para que os robôs leiam o noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://alexnovaes-rascunho.vercel.app/sitemap.xml
