@@ -109,7 +109,7 @@ ul, ol { padding: 0; list-style: none; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding: calc(var(--topo-h) + 32px) 0 120px; isolation: isolate; }
-.hero__foto { position: absolute; inset: 0; z-index: -1; }
+.hero__foto { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 35%; opacity: .3; filter: blur(2px); transform: scale(1.03); }
 .hero__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,13,10,.55) 0%, rgba(16,13,10,.35) 40%, var(--ebano) 100%); }
 .hero__in { width: min(100% - 48px, var(--wrap)); margin-inline: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
