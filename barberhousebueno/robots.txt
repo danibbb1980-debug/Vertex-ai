@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://barberhousebueno-rascunho.vercel.app/sitemap.xml
