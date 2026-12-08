@@ -1,4 +1,7 @@
 /* Bruno Barber — segue DESIGN.md */
+@font-face{font-family:"Alfa Slab One";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/AlfaSlabOne.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/Manrope.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-style:normal;font-weight:500 600;font-display:swap;src:url(/fonts/Oswald.woff2) format("woff2")}
 :root{
   --carvao:#241E20; --preto:#000; --azulejo:#fff; --rejunte:#E6E3E1;
   --faixa:#901818; --poste:#EC1824; --azul:#2848A0; --whats:#1F7A4D;
