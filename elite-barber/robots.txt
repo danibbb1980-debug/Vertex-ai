@@ -1,0 +1,6 @@
+# Rascunho: a página usa <meta name="robots" content="noindex, nofollow">.
+# O rastreio fica liberado para que os buscadores leiam esse noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://elite-rascunho.vercel.app/sitemap.xml
