@@ -75,7 +75,7 @@ ul { padding: 0; list-style: none; }
 .btn--dark { background: var(--black); color: var(--bone); }
 .btn--dark:hover { background: #222; }
 .btn--sm { min-height: 44px; padding: 10px 20px; font-size: .9375rem; }
-.link { color: var(--orange); font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--orange); font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .link:hover { text-decoration-thickness: 2px; }
 
 /* Navalha */
@@ -126,7 +126,7 @@ ul { padding: 0; list-style: none; }
 .proof-score { display: flex; align-items: baseline; gap: 14px; }
 .proof-score .num { font: 700 clamp(5rem, 16vw, 8.5rem)/.8 var(--f-cond); color: var(--orange); }
 .stars { color: var(--orange); font-size: 1.5rem; letter-spacing: .12em; }
-.proof-label { margin: 14px 0 12px; font-size: 1.125rem; }
+.proof-label { margin: 14px 0 4px; font-size: 1.125rem; }
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
 .stats li { display: grid; gap: 6px; border-left: 2px solid var(--orange); padding-left: 14px; }
 .stats .num { font: 700 clamp(2.75rem, 7vw, 4rem)/.9 var(--f-cond); }
@@ -267,7 +267,7 @@ ul { padding: 0; list-style: none; }
 .footer-slogan { margin-top: 16px; font: 400 1.75rem/1.2 var(--f-script); }
 .footer-h { font: 700 1.125rem/1 var(--f-cond); text-transform: uppercase; letter-spacing: .04em; color: var(--grey); margin-bottom: 14px; }
 .footer-links li + li { margin-top: 2px; }
-.footer-links a { display: inline-block; padding: 8px 0; text-decoration: none; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; text-decoration: none; }
 .footer-links a:hover { color: var(--orange); }
 .footer-base { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--grey); font-size: .875rem; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
