@@ -1,0 +1,5 @@
+# Rascunho: não indexar até a aprovação do cliente.
+User-agent: *
+Allow: /
+
+Sitemap: https://donpablo-rascunho.vercel.app/sitemap.xml
