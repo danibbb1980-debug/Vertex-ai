@@ -56,7 +56,7 @@
   ],
   "potentialAction": {
     "@type": "ReserveAction",
-    "target": "https://wa.me/5535988595885?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio."
+    "target": "https://agendaservico.com/gimenesbarbershop"
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -303,6 +303,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
 .form .btn{ width:100%; min-height:54px; font-size:1.0625rem; }
 @media (min-width:520px){ .form .btn{ width:auto; justify-self:start; } }
 
+/* agende online */
+.agenda-online{ max-width:560px; }
+@media (min-width:900px){ .agenda-online{ margin-left:72px; } }
+.agenda-online > p:first-child{ margin:0 0 28px; color:var(--osso-2); font-size:1.125rem; max-width:44ch; }
+.btn-grande{ width:100%; min-height:60px; padding:0 32px; font-size:1.125rem; }
+@media (min-width:520px){ .btn-grande{ width:auto; } }
+.agenda-alt{ margin:16px 0 0; }
+.agenda-alt a{ display:inline-flex; align-items:center; min-height:44px; color:var(--osso-2); text-decoration:underline; text-decoration-color:rgba(238,231,219,.3); text-underline-offset:3px; }
+.agenda-alt a:hover{ color:var(--osso); text-decoration-color:var(--latao); }
+.servicos-acao{ margin:40px 0 0; }
+@media (min-width:900px){ .servicos-acao{ margin-left:72px; } }
+.combos-acao{ margin:28px 0 0; }
+
 /* rodapé */
 .rodape{ border-top:1px solid var(--linha); padding:56px 0 64px; color:var(--osso-2); font-size:.9375rem; }
 .rodape .wrap{ display:grid; gap:28px; }
@@ -313,17 +326,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
 .rodape a{ text-decoration:underline; text-decoration-color:rgba(238,231,219,.3); text-underline-offset:3px; display:inline-flex; align-items:center; min-height:44px; min-width:44px; }
 .rodape a:hover{ color:var(--osso); text-decoration-color:var(--latao); }
 
-/* whatsapp flutuante */
-.wpp{
+/* agendar + whatsapp flutuantes */
+.flutuante{
   position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:50;
-  width:58px; height:58px; border-radius:999px; display:grid; place-items:center;
-  background:#25D366; color:#0B2416; box-shadow:0 6px 20px rgba(0,0,0,.45);
-  transition:transform .25s, opacity .25s;
+  display:flex; align-items:center; gap:10px; transition:transform .25s, opacity .25s;
 }
-.wpp svg{ width:30px; height:30px; }
+.flutuante .ag{ min-height:52px; padding:0 24px; border-radius:999px; box-shadow:0 6px 20px rgba(0,0,0,.45); }
+.wpp{
+  width:48px; height:48px; border-radius:999px; display:grid; place-items:center;
+  background:#25D366; color:#0B2416; box-shadow:0 6px 20px rgba(0,0,0,.45); transition:transform .25s;
+}
+.wpp svg{ width:26px; height:26px; }
 .wpp:hover{ transform:scale(1.05); }
-.wpp.oculto{ opacity:0; transform:translateY(12px); pointer-events:none; visibility:hidden; }
-@media (min-width:900px){ .wpp{ right:28px; bottom:28px; } }
+.flutuante.oculto{ opacity:0; transform:translateY(12px); pointer-events:none; visibility:hidden; }
+@media (min-width:900px){ .flutuante{ right:28px; bottom:28px; } }
 
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
@@ -342,7 +358,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
       <a href="#galeria">Galeria</a>
       <a href="#local">Horários e endereço</a>
     </nav>
-    <a class="btn btn-primary" href="#agendar">Agendar</a>
+    <a class="btn btn-primary" href="https://agendaservico.com/gimenesbarbershop" target="_blank" rel="noopener">Agendar<span class="sr-only"> (abre em nova aba)</span></a>
   </div>
 </header>
 
@@ -360,7 +376,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
         <span class="linha">Especialista em barba e visagismo no Centro de Poços de Caldas</span>
       </h1>
       <div class="hero-acoes">
-        <a class="btn btn-primary" href="#agendar">Agendar horário</a>
+        <a class="btn btn-primary" href="https://agendaservico.com/gimenesbarbershop" target="_blank" rel="noopener">Agendar horário<span class="sr-only"> (abre em nova aba)</span></a>
         <a class="btn btn-ghost" href="#servicos">Ver preços</a>
       </div>
       <p class="hero-meta">
@@ -427,6 +443,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
           </ul>
         </div>
       </div>
+      <p class="servicos-acao"><a class="btn btn-ghost" href="https://agendaservico.com/gimenesbarbershop" target="_blank" rel="noopener">Agendar horário<span class="sr-only"> (abre em nova aba)</span></a></p>
 
       <div class="combos" id="combos">
         <div class="combos-cab">
@@ -445,6 +462,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
           <li class="item"><div class="item-topo"><span class="item-nome">Degradê + Barba</span><span class="guia" aria-hidden="true"></span><span class="preco"><small>R$</small>90</span></div><div class="item-info"><span class="economia">R$ 5 a menos que avulso</span></div></li>
           <li class="item"><div class="item-topo"><span class="item-nome">Degradê + Barba + Sobrancelhas</span><span class="guia" aria-hidden="true"></span><span class="preco"><small>R$</small>100</span></div><div class="item-info"><span class="economia">R$ 25 a menos que avulso</span></div></li>
         </ul>
+        <p class="combos-acao"><a class="btn btn-primary" href="https://agendaservico.com/gimenesbarbershop" target="_blank" rel="noopener">Agendar horário<span class="sr-only"> (abre em nova aba)</span></a></p>
       </div>
     </div>
   </section>
@@ -517,80 +535,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
     <div class="wrap">
       <div class="cab">
         <span class="num" aria-hidden="true">V</span>
-        <h2 id="t-ag">Agendar horário</h2>
+        <h2 id="t-ag">Agende online</h2>
       </div>
-      <div class="agenda">
-        <div class="agenda-txt">
-          <p>Preencha e toque em enviar: o WhatsApp abre com a mensagem pronta para a barbearia. O horário fica confirmado quando a Gimenes responder.</p>
-          <ol>
-            <li>Escolha o serviço ou combo.</li>
-            <li>Diga o dia e o horário que prefere.</li>
-            <li>Envie a mensagem no WhatsApp.</li>
-          </ol>
-        </div>
-        <form class="form" id="form-agenda" novalidate>
-          <div class="campo">
-            <label for="nome">Nome</label>
-            <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="e-nome">
-            <p class="erro" id="e-nome" aria-live="polite"></p>
-          </div>
-          <div class="campo">
-            <label for="servico">Serviço</label>
-            <select id="servico" name="servico" required aria-describedby="e-servico">
-              <option value="">Escolha um serviço</option>
-              <optgroup label="Cabelo">
-                <option>Social (R$ 50)</option>
-                <option>Degradê (R$ 55)</option>
-                <option>Raspado (R$ 35)</option>
-                <option>Infantil, até 5 anos (R$ 45)</option>
-                <option>Corte feminino, somente curtos (R$ 70)</option>
-                <option>Alisante (R$ 45)</option>
-                <option>Pezinho (R$ 25)</option>
-              </optgroup>
-              <optgroup label="Barba e rosto">
-                <option>Barba modelada (R$ 40)</option>
-                <option>Sobrancelhas (R$ 30)</option>
-                <option>Limpeza de pele (R$ 25)</option>
-              </optgroup>
-              <optgroup label="Combos">
-                <option>Barba + Sobrancelhas (R$ 55)</option>
-                <option>Raspado + Sobrancelhas (R$ 55)</option>
-                <option>Social + Sobrancelhas (R$ 65)</option>
-                <option>Raspado + Barba (R$ 70)</option>
-                <option>Degradê + Sobrancelhas (R$ 75)</option>
-                <option>Social + Barba (R$ 80)</option>
-                <option>Raspado + Barba + Sobrancelhas (R$ 85)</option>
-                <option>Social + Barba + Sobrancelhas (R$ 90)</option>
-                <option>Degradê + Barba (R$ 90)</option>
-                <option>Degradê + Barba + Sobrancelhas (R$ 100)</option>
-              </optgroup>
-            </select>
-            <p class="erro" id="e-servico" aria-live="polite"></p>
-          </div>
-          <div class="duplo">
-            <div class="campo">
-              <label for="data">Data</label>
-              <input id="data" name="data" type="date" required aria-describedby="e-data">
-              <p class="erro" id="e-data" aria-live="polite"></p>
-            </div>
-            <div class="campo">
-              <label for="horario">Horário</label>
-              <select id="horario" name="horario" required aria-describedby="e-horario h-horario" disabled>
-                <option value="">Escolha a data primeiro</option>
-              </select>
-              <p class="dica" id="h-horario">Horários dentro do funcionamento do dia.</p>
-              <p class="erro" id="e-horario" aria-live="polite"></p>
-            </div>
-          </div>
-          <div class="campo">
-            <label for="obs">Observação <span class="opc">(opcional)</span></label>
-            <textarea id="obs" name="obs" rows="3"></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.93.86 2.07.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
-            Enviar pelo WhatsApp
-          </button>
-        </form>
+      <div class="agenda-online">
+        <p>Escolha o serviço, o dia e o horário direto na agenda online da Gimenes Barbershop.</p>
+        <a class="btn btn-primary btn-grande" href="https://agendaservico.com/gimenesbarbershop" target="_blank" rel="noopener">Abrir agenda online<span class="sr-only"> (abre em nova aba)</span></a>
+        <p class="agenda-alt"><a href="https://wa.me/5535988595885?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Prefere falar pelo WhatsApp?<span class="sr-only"> (abre em nova aba)</span></a></p>
       </div>
     </div>
   </section>
@@ -608,6 +558,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
     </div>
     <div>
       <h2>Contato</h2>
+      <a href="https://agendaservico.com/gimenesbarbershop" target="_blank" rel="noopener">Agendar online<span class="sr-only"> (abre em nova aba)</span></a><br>
       <a href="https://wa.me/5535988595885?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">WhatsApp</a><br>
       <a href="tel:+5535988595885">(35) 98859-5885</a>
     </div>
@@ -618,9 +569,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px s
   </div>
 </footer>
 
-<a class="wpp" id="wpp" href="https://wa.me/5535988595885?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Conversar com a Gimenes Barbershop no WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.93.86 2.07.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
-</a>
+<div class="flutuante" id="flutuante">
+  <a class="btn btn-primary ag" href="https://agendaservico.com/gimenesbarbershop" target="_blank" rel="noopener">Agendar<span class="sr-only"> (abre em nova aba)</span></a>
+  <a class="wpp" href="https://wa.me/5535988595885?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Conversar com a Gimenes Barbershop no WhatsApp (abre em nova aba)">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.93-4.66-4.11-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.24.56.79 1.93.86 2.07.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+  </a>
+</div>
 
 <script src="/app.js" defer></script>
 </body>

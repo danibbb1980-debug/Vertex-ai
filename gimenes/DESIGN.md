@@ -41,7 +41,7 @@ Largura máxima do conteúdo: 1160px.
 ## Raio
 
 - 2px: botões, campos, foto da galeria.
-- 999px: só o botão flutuante do WhatsApp.
+- 999px: só os botões flutuantes (Agendar e WhatsApp).
 Nada de cartões arredondados.
 
 ## Componentes
