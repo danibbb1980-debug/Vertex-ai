@@ -37,6 +37,7 @@ ul { padding: 0; list-style: none; }
 .draft { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--draft-h); display: grid; place-items: center; padding: 0 12px; background: var(--graphite); border-bottom: 1px solid var(--line); color: var(--bone); font-size: .75rem; line-height: 1.2; text-align: center; }
 .draft strong { color: var(--orange); font-weight: 700; }
 @media (min-width: 600px) { .draft { font-size: .8125rem; } }
+@media (max-width: 419px) { :root { --draft-h: 40px; } .draft { font-size: .6875rem; line-height: 1.25; } }
 
 /* Cabeçalho */
 .site-header { position: fixed; top: var(--draft-h); left: 0; right: 0; z-index: 50; height: var(--header-h); transition: background-color .3s, border-color .3s; border-bottom: 1px solid transparent; }
